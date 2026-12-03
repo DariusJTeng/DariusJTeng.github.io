@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSM219 Exam Checklist · Darius Teng</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+<style>
+:root{--bg:#fafaf7;--text:#1f2328;--muted:#5b6470;--card:#fff;--border:#e5e7eb;
+--cy:#0891b2;--mg:#c026d3;--pu:#7c3aed;--gr:#16a34a;--or:#ea580c;--lime:#65a30d;--accent:#1e3a8a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+main{max-width:900px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:.9rem}
+h1{font-size:2.2rem;margin:12px 0 2px}
+.sub-t{color:var(--muted);margin:0 0 20px}
+h4{margin:18px 0 6px;font-size:1rem}
+.small{font-size:.85rem;color:var(--muted)}
+/* colour classes */
+.A{color:var(--cy)}.L{color:var(--mg)}.E{color:var(--pu)}.R{color:var(--gr)}.X{color:var(--or)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.legend span{padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:600;border:1.5px solid currentColor;background:#fff}
+.legend .ans-chip{color:#3f6212;background:#ecfccb;border-color:var(--lime)}
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:16px}
+.toolbar button{font:inherit;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.toolbar button:hover{border-color:var(--pu);color:var(--pu)}
+.prog{flex:1;min-width:180px;display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.bar{flex:1;height:10px;background:#eee;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pu),var(--mg));transition:width .3s}
+/* chapters */
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.ch{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.ch>summary{display:flex;align-items:center;gap:12px;padding:14px 18px;font-weight:700;font-size:1.05rem}
+.ch>summary::after{content:"▸";margin-left:auto;color:var(--muted);transition:transform .2s}
+.ch[open]>summary::after{transform:rotate(90deg)}
+.ch[open]>summary{border-bottom:1px solid var(--border);background:linear-gradient(90deg,#f5f3ff,#fff)}
+.chn{font-size:.78rem;font-weight:800;color:#fff;background:var(--pu);padding:3px 8px;border-radius:6px;letter-spacing:.03em}
+.ch.isdone .chn{background:var(--gr)}
+.ch.isdone .cht{color:var(--muted);text-decoration:line-through}
+.done{display:flex;align-items:center}
+.done input{display:none}
+.done span{width:22px;height:22px;border:2px solid #cbd5e1;border-radius:6px;display:inline-block;position:relative;background:#fff}
+.done input:checked+span{background:var(--gr);border-color:var(--gr)}
+.done input:checked+span::after{content:"✓";color:#fff;position:absolute;left:4px;top:-2px;font-size:15px}
+.chbody{padding:8px 18px 18px}
+.sub{border-left:4px solid var(--border);margin:12px 0;padding-left:14px}
+.sub>summary{font-weight:700;font-size:.95rem;padding:4px 0;text-transform:uppercase;letter-spacing:.06em}
+.sub>summary::before{content:"▸ ";display:inline-block;transition:transform .2s}
+.sub[open]>summary::before{transform:rotate(90deg)}
+.sub.k{border-color:var(--pu)}.sub.k>summary{color:var(--pu)}
+.sub.n{border-color:var(--cy)}.sub.n>summary{color:var(--cy)}
+.sub.e{border-color:var(--mg)}.sub.e>summary{color:var(--mg)}
+/* examples */
+.ex{border:1px solid var(--border);border-radius:10px;margin:10px 0;background:#fff}
+.ex>summary{padding:10px 14px;font-weight:600}
+.ex>summary::before{content:"▸ ";color:var(--mg)}
+.ex[open]>summary::before{content:"▾ "}
+.ex[open]>summary{border-bottom:1px dashed var(--border)}
+.exn{font-size:.75rem;font-weight:800;color:var(--mg);background:#fdf4ff;border:1px solid #f5d0fe;padding:2px 7px;border-radius:6px;margin-right:6px}
+.exbody{padding:6px 14px 12px}
+.sol{margin-top:8px}
+.sol>summary{display:inline-block;font-size:.85rem;font-weight:700;color:#fff;background:var(--lime);padding:5px 12px;border-radius:8px}
+.sol[open]>summary{background:#4d7c0f}
+.solbody{margin-top:8px}
+/* boxes */
+.box{border-radius:10px;padding:10px 14px;margin:10px 0;border-left:5px solid}
+.boxt{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.fbox{background:#f5f3ff;border-color:var(--pu)}.fbox .boxt{color:var(--pu)}
+.nbox{background:#ecfeff;border-color:var(--cy)}.nbox .boxt{color:#0e7490}
+.tip{background:#fff7ed;border-color:var(--or)}.tip .boxt{color:var(--or)}
+.ans{background:#ecfccb;border-color:var(--lime)}.ans .boxt{color:#3f6212}
+.box ol,.box ul{margin:4px 0;padding-left:20px}
+/* tables */
+.scroll{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:.88rem;width:100%}
+.simple th,.simple td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.simple th{background:#f8fafc}
+th.hA{color:var(--cy)}th.hL{color:var(--mg)}th.hE{color:var(--pu)}th.hR{color:var(--gr)}th.hX{color:var(--or)}th.hN{color:var(--text)}
+.tpl{min-width:760px;font-size:.8rem}
+.tpl th,.tpl td{border:1px solid var(--border);padding:5px 6px;text-align:center;vertical-align:top}
+.tpl thead th{background:#f8fafc;font-size:.72rem;line-height:1.2}
+.tpl th.ref{background:#f8fafc;font-weight:700;white-space:nowrap}
+.tpl td b{display:block;white-space:nowrap}
+.tpl td small{display:block;color:var(--muted);font-size:.7rem;line-height:1.2}
+.tpl .sepl{border-left:3px double #94a3b8}
+.tpl .sepl2{border-left:3px solid #94a3b8}
+.je{max-width:560px}
+.je th,.je td{border-bottom:1px solid var(--border);padding:5px 10px;text-align:left}
+.je th{background:#f8fafc}
+.je .dr,.je .cr{text-align:right;width:90px;font-variant-numeric:tabular-nums}
+.je .crline{padding-left:34px}
+.jenote{color:var(--muted);font-size:.82rem}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.5em 0}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+@media print{.toolbar{display:none}details{display:block}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← RSM219</a> &nbsp;·&nbsp; <a class="back" href="../../">Home</a>
+  <h1>Exam Checklist</h1>
+  <p class="sub-t">RSM219 Financial Accounting · Chapters 1–11 · key equations, processes &amp; practice examples</p>
+
+  <div class="legend">
+    <span class="A">Assets</span><span class="L">Liabilities</span><span class="E">Equity</span>
+    <span class="R">Revenues / gains / inflows</span><span class="X">Expenses / losses / outflows</span>
+    <span class="ans-chip">Answers</span>
+  </div>
+  <p class="small">Open a chapter, work through the examples (try them before pressing <b>Show solution</b>), and tick the box when you're done. Your ticks are saved in this browser.</p>
+
+  <div class="toolbar">
+    <button id="openall">Expand all</button>
+    <button id="closeall">Collapse all</button>
+    <button id="showsol">Show all solutions</button>
+    <div class="prog"><div class="bar"><i id="progbar"></i></div><span id="progtxt"></span></div>
+  </div>
+
+<details class="ch" id="ch01"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="1"><span></span></label><span class="chn">Ch 01</span><span class="cht">Introducing financial accounting</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody">
+<div class="box fbox"><div class="boxt">Balance sheet</div>
+\[ \textcolor{#0891b2}{\text{Assets}} = \textcolor{#c026d3}{\text{Liabilities}} + \textcolor{#7c3aed}{\text{Equity}} \]
+\[ \textcolor{#0891b2}{\text{Total assets}} = \textcolor{#0891b2}{\text{Cash}} + \textcolor{#0891b2}{\text{Noncash assets}} \]
+\[ \textcolor{#7c3aed}{\text{Equity}} = \textcolor{#7c3aed}{\text{Contributed capital}} + \textcolor{#7c3aed}{\text{Retained earnings}} + \textcolor{#7c3aed}{\text{Other equity}} \]</div><div class="box fbox"><div class="boxt">Income statement</div>
+\[ \text{Gross profit} = \textcolor{#16a34a}{\text{Revenue}} - \textcolor{#ea580c}{\text{Cost of goods sold}} \]
+\[ \text{Net income} = \textcolor{#16a34a}{\text{Revenues}} - \textcolor{#ea580c}{\text{Expenses}} \]</div><div class="box fbox"><div class="boxt">Retained earnings roll-forward</div>
+\[ \text{RE}_{\text{end}} = \text{RE}_{\text{begin}} + \text{Net income} - \text{Dividends} \]</div><div class="box fbox"><div class="boxt">Two key ratios</div>
+\[ \text{Debt-to-equity} = \dfrac{\textcolor{#c026d3}{\text{Total liabilities}}}{\textcolor{#7c3aed}{\text{Total equity}}} \]
+\[ \text{ROE} = \dfrac{\text{Net income}}{\text{Average equity}} \qquad \text{Average equity} = \dfrac{\textcolor{#7c3aed}{\text{Equity}}_{\text{begin}} + \textcolor{#7c3aed}{\text{Equity}}_{\text{end}}}{2} \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody">
+<ul>
+<li>The <b>balance sheet</b> is a snapshot <i>"as at"</i> one date. The <b>income statement</b> covers a period <i>"for the year ended"</i>.</li>
+<li><b>Debt-to-equity</b> uses <b>end-of-period</b> balances. Read it as: <i>"For each $1 of equity, the company has $X of liabilities."</i></li>
+<li><b>ROE</b> uses <b>average</b> equity because net income is earned <i>over</i> the year, while equity is a snapshot. Averaging the two snapshots matches the period.</li>
+<li>A <b>falling</b> D/E means assets are increasingly financed by <span class="E">equity</span>. That often comes from profits kept in the business (growing retained earnings).</li>
+</ul>
+<div class="box nbox"><div class="boxt">Process: solving missing numbers</div>
+<ol>
+<li>Find a row with only <b>one</b> unknown.</li>
+<li>Use one of: \(\textcolor{#0891b2}{A} = \textcolor{#c026d3}{L} + \textcolor{#7c3aed}{E}\), total assets = cash + noncash, equity = sum of its parts, the RE roll-forward, or GP = Revenue − COGS.</li>
+<li>Plug that answer in and repeat. The order you solve in matters.</li>
+</ol></div>
+<h4>Classifying cash flows</h4>
+<div class="scroll"><table class="simple">
+<tr><th class="hA">Operating (CFO)</th><th class="hL">Investing (CFI)</th><th class="hE">Financing (CFF)</th></tr>
+<tr><td>Day-to-day business: cash from customers, paid to suppliers and employees, rent, taxes</td>
+<td>Buying or selling long-term assets: PPE, and shares or bonds of <i>other</i> companies</td>
+<td>Raising or returning money to owners and lenders: borrow or repay debt, issue or buy back <i>own</i> shares, pay dividends</td></tr></table></div>
+<p>Write <b class="R">+</b> for cash coming in and <b class="X">−</b> for cash going out.</p>
+<div class="box tip"><div class="boxt">⚠ Watch out</div>Buying shares of <b>another</b> company is <b>investing</b>. Issuing or buying back your <b>own</b> shares is <b>financing</b>.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 1.1</span> Missing numbers at Teng Corp</summary><div class="exbody"><div class="q">
+<p>Teng Corp, Dec 31, 2026 ($ thousands): Cash 30 · Noncash assets <b>?</b> · Total assets 200 · Liabilities 80 · Contributed capital 50 · Retained earnings <b>?</b> · Other equity 5 · Revenue 150 · COGS <b>?</b> · Gross profit 60.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \textcolor{#7c3aed}{\text{Equity}} = 200 - 80 = 120 \]
+\[ \text{RE} = 120 - 50 - 5 = 65 \]
+\[ \textcolor{#0891b2}{\text{Noncash assets}} = 200 - 30 = 170 \]
+\[ \textcolor{#ea580c}{\text{COGS}} = 150 - 60 = 90 \]<div class="box ans"><div class="boxt">✓ Answer</div>Noncash assets = 170 · RE = 65 · COGS = 90</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 1.2</span> Retained earnings roll-forward at Jonathan Inc</summary><div class="exbody"><div class="q">
+<p>(a) Jonathan Inc starts the year with RE of $40. Net income is $25 and it declares $10 of dividends. What is ending RE?<br>
+(b) If instead you know RE<sub>begin</sub> = $40, NI = $25 and RE<sub>end</sub> = $55, what were the dividends?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{(a)}\;\; \text{RE}_{\text{end}} = 40 + 25 - 10 = \$55 \]
+\[ \text{(b)}\;\; \text{Dividends} = 40 + 25 - 55 = \$10 \]<div class="box ans"><div class="boxt">✓ Answer</div>(a) $55 &nbsp;·&nbsp; (b) $10</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 1.3</span> D/E and ROE for Teng Corp</summary><div class="exbody"><div class="q">
+<p>Teng Corp: liabilities at year-end $60. Equity was $80 at the start of the year and $120 at the end. Net income $20. Calculate D/E and ROE.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{D/E} = \dfrac{\textcolor{#c026d3}{60}}{\textcolor{#7c3aed}{120}} = 0.50 \]
+\[ \text{ROE} = \dfrac{20}{\left(\dfrac{80 + 120}{2}\right)} = \dfrac{20}{100} = 20\% \]<div class="box ans"><div class="boxt">✓ Answer</div>D/E = 0.50: for each $1 of equity, $0.50 of liabilities. ROE = 20%: for each $1 of average equity, Teng Corp earned $0.20.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 1.4</span> Classify Darius Ltd's cash flows</summary><div class="exbody"><div class="q">
+<p>Classify each as CFO, CFI or CFF with + or −: (a) paid $10 for shares of Jonathan Inc; (b) paid $8 for equipment; (c) borrowed $5 from a bank; (d) repaid $3 of the loan; (e) sold investments for $6; (f) collected $20 from customers.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+<div class="scroll"><table class="simple"><tr><th></th><th>CFO</th><th>CFI</th><th>CFF</th></tr>
+<tr><td>(a) Buy Jonathan Inc shares</td><td></td><td class="X">− 10</td><td></td></tr>
+<tr><td>(b) Buy equipment</td><td></td><td class="X">− 8</td><td></td></tr>
+<tr><td>(c) Borrow</td><td></td><td></td><td class="R">+ 5</td></tr>
+<tr><td>(d) Repay loan</td><td></td><td></td><td class="X">− 3</td></tr>
+<tr><td>(e) Sell investments</td><td></td><td class="R">+ 6</td><td></td></tr>
+<tr><td>(f) Collect from customers</td><td class="R">+ 20</td><td></td><td></td></tr></table></div></div></details></div></details></div></details></div></details><details class="ch" id="ch02"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="2"><span></span></label><span class="chn">Ch 02</span><span class="cht">Conceptual framework</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Back out dividends</div>
+\[ \text{Dividends} = \text{RE}_{\text{begin}} + \text{Net income} - \text{RE}_{\text{end}} \]</div><div class="box fbox"><div class="boxt">Rearranging the equation</div>
+\[ \text{RE} = \textcolor{#7c3aed}{\text{Total equity}} - \textcolor{#7c3aed}{\text{Contributed equity}} - \textcolor{#7c3aed}{\text{Other equity}} \]
+\[ \textcolor{#c026d3}{\text{Liabilities}} = \textcolor{#0891b2}{\text{Total assets}} - \textcolor{#7c3aed}{\text{Total equity}} \]</div><div class="box nbox"><div class="boxt">Parentheses = negative</div>
+\((1{,}000)\) in a statement means \(-1{,}000\). Subtracting a negative adds:
+\[ 300 - (-10) = 310 \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody">
+<h4>Going concern</h4>
+<p>We assume the company keeps operating into the foreseeable future, which is why assets are valued as things to be <i>used</i>, not sold in a fire sale.</p>
+<div class="scroll"><table class="simple"><tr><th class="hX">Warning signs</th><th class="hR">Reassuring factors</th></tr>
+<tr><td>Recurring losses · negative operating cash flows · cash running out · current liabilities &gt; current assets · debt defaults · losing a major customer or supplier · legal or regulatory threats</td>
+<td>Large cash balance (enough runway) · access to financing or committed investors · improving margins · real growth prospects · no plan or need to liquidate</td></tr></table></div>
+<h4>Materiality</h4>
+<p>Information is <b>material</b> if leaving it out or misstating it could change users' decisions. Judge both the <b>size</b> (relative to revenue, assets or income) and the <b>nature</b> (e.g. a huge new customer contract).</p>
+<h4>Losses and deficits</h4>
+<ul>
+<li>Years of losses create a <b>retained deficit</b> (negative RE). Firms with deficits rarely pay dividends, since dividends are paid out of accumulated profits.</li>
+<li><b>Negative gross profit</b> means the company sells products for less than they cost to make. It hasn't reached scale yet.</li>
+<li>D/E can rise because <span class="L">liabilities grow</span> <b>or</b> because <span class="E">equity shrinks</span> from losses. Check both.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>Signs! With deficits, write out every step, e.g. \(\text{Div} = (-500) + (-120) - (-620)\).</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 2.1</span> Did Jonathan Inc pay dividends?</summary><div class="exbody"><div class="q">
+<p>Jonathan Inc: RE<sub>begin</sub> = (500), net loss = (120), RE<sub>end</sub> = (620). Did it declare dividends?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Div} = (-500) + (-120) - (-620) = -620 + 620 = 0 \]<div class="box ans"><div class="boxt">✓ Answer</div>No dividends. The whole change in RE is explained by the loss.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 2.2</span> Retained deficit at Teng Motors</summary><div class="exbody"><div class="q">
+<p>Teng Motors: total equity $300, contributed equity $900, other equity ($10). Find retained earnings.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{RE} = 300 - 900 - (-10) = -590 \]<div class="box ans"><div class="boxt">✓ Answer</div>RE = ($590), a retained deficit</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 2.3</span> Why did D/E jump?</summary><div class="exbody"><div class="q">
+<p>Teng Motors. Year 1: liabilities $200, equity $400. Year 2: liabilities $300, equity $150 (after big losses). Compute D/E for both years and explain the change.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Y1: } \dfrac{\textcolor{#c026d3}{200}}{\textcolor{#7c3aed}{400}} = 0.5 \qquad \text{Y2: } \dfrac{\textcolor{#c026d3}{300}}{\textcolor{#7c3aed}{150}} = 2.0 \]<div class="box ans"><div class="boxt">✓ Answer</div>Two causes: liabilities rose as the company grew, and equity fell as losses piled up in retained earnings.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 2.4</span> Going concern: yes or no?</summary><div class="exbody"><div class="q">
+<p>Teng Motors has $50 of cash and burns $40 of operating cash per year, with no new financing lined up. Is going concern reasonable? What if Jonathan Inc has committed to invest $500 next month?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+<p><b class="X">Without financing:</b> only about 1.25 years of runway \(\left(\dfrac{50}{40}\right)\) and recurring losses. That's substantial doubt.</p>
+<p><b class="R">With the $500 commitment:</b> runway is about \(\dfrac{550}{40} \approx 14\) years. Going concern is reasonable.</p></div></details></div></details><details class="ex"><summary><span class="exn">Example 2.5</span> Is it material?</summary><div class="exbody"><div class="q">
+<p>Darius Bakery has revenue of $2 million. During the year it signs a contract with Teng Corp worth $1.5 million per year. Would leaving this out of its reports be material?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+<div class="box ans"><div class="boxt">✓ Answer</div>Yes. It is huge relative to revenue (75%), and it changes how investors see the bakery's future. Omitting it could change their decisions.</div></div></details></div></details></div></details></div></details><details class="ch" id="ch03"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="3"><span></span></label><span class="chn">Ch 03</span><span class="cht">Analysing transactions</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">The financial statement template</div>
+\[ \textcolor{#0891b2}{\text{Cash}} + \textcolor{#0891b2}{\text{Noncash assets}} - \textcolor{#0891b2}{\text{Contra assets}} = \textcolor{#c026d3}{\text{Liabilities}} + \textcolor{#7c3aed}{\text{Contributed cap.}} + \textcolor{#7c3aed}{\text{Earned cap.}} \]
+\[ \textcolor{#16a34a}{\text{Revenues}} - \textcolor{#ea580c}{\text{Expenses}} = \text{Net income} \;\longrightarrow\; \text{flows into } \textcolor{#7c3aed}{\text{Earned capital (RE)}} \]</div><div class="box fbox"><div class="boxt">Adjustment formulas</div>
+\[ \textcolor{#ea580c}{\text{Interest}} = \text{Principal} \times \text{Annual rate} \times \dfrac{\text{months}}{12} \]
+\[ \textcolor{#ea580c}{\text{Depreciation (straight-line)}} = \dfrac{\text{Cost} - \text{Residual value}}{\text{Useful life}} \]
+\[ \textcolor{#ea580c}{\text{Prepaid used up}} = \dfrac{\text{Amount paid}}{\text{Months covered}} \times \text{Months elapsed} \]</div><div class="box fbox"><div class="boxt">Margins</div>
+\[ \text{Gross margin} = \dfrac{\text{Gross profit}}{\text{Revenue}} \qquad \text{Net margin} = \dfrac{\text{Net income}}{\text{Revenue}} \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody"><div class="box nbox"><div class="boxt">Process: mapping any transaction</div>
+<ol>
+<li>Which accounts change?</li>
+<li>Does each go up or down?</li>
+<li>Does the equation still balance (left = right)?</li>
+<li>Is it a <span class="R">revenue</span> or an <span class="X">expense</span>? Then it also hits <span class="E">earned capital (RE)</span>.</li>
+<li>Did cash move? Tag it <b>CFO / CFI / CFF</b>.</li>
+</ol></div>
+<ul>
+<li>A <b>sale</b> has two halves: <span class="R">revenue</span> (cash or AR up) <b>and</b> <span class="X">COGS</span> (inventory down).</li>
+<li><b>Buying on credit</b>: an asset goes up and <span class="L">accounts payable</span> goes up. No cash moves.</li>
+<li><b>Paying in advance</b> (rent, insurance) creates a <span class="A">prepaid asset</span>. It isn't an expense yet.</li>
+<li><b>Owing</b> wages at month-end: record the <span class="X">expense</span> now and a <span class="L">payable</span>, even though no cash is paid yet.</li>
+<li><b>Partial months</b>: an asset bought on the 15th or 16th is used for half a month.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div><b>Lots of cash ≠ doing great.</b> Compare cash to upcoming bills (AP, wages payable), check whether there was a profit, look at D/E, and ask <i>where</i> the cash came from. Financing cash isn't operating success.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 3.1</span> Darius opens Teng Coffee Co. (March)</summary><div class="exbody"><div class="q">
+<p>Map each transaction on the template:</p>
+<ol>
+<li>Mar 1: Darius invests $10,000 cash for common shares.</li>
+<li>Mar 1: Borrows $6,000 from the bank at 10% per year, repaid in one year with interest.</li>
+<li>Mar 16: Buys an espresso machine for $12,000 on credit (due in 30 days). 5-year life, no residual.</li>
+<li>Mar 16: Buys coffee bean inventory for $3,000 on credit.</li>
+<li>Mar 16: Pays $3,600 cash for 3 months of rent in advance.</li>
+<li>Mar 31: Cash sales for March are $5,000. The beans used cost $2,000.</li>
+<li>Mar 31: Pays $400 for March utilities.</li>
+<li>Mar 31: Owes the barista $1,000 of March wages, to be paid Apr 5.</li>
+</ol></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">1</th><td><b>+10,000</b><small>CFF</small></td><td></td><td></td><td class="sepl"></td><td><b>+10,000</b><small>Common shares</small></td><td></td><td class="sepl2"></td><td></td><td></td></tr><tr><th class="ref">2</th><td><b>+6,000</b><small>CFF</small></td><td></td><td></td><td class="sepl"><b>+6,000</b><small>Bank loan</small></td><td></td><td></td><td class="sepl2"></td><td></td><td></td></tr><tr><th class="ref">3</th><td></td><td><b>+12,000</b><small>Equipment</small></td><td></td><td class="sepl"><b>+12,000</b><small>Acc. payable</small></td><td></td><td></td><td class="sepl2"></td><td></td><td></td></tr><tr><th class="ref">4</th><td></td><td><b>+3,000</b><small>Inventory</small></td><td></td><td class="sepl"><b>+3,000</b><small>Acc. payable</small></td><td></td><td></td><td class="sepl2"></td><td></td><td></td></tr><tr><th class="ref">5</th><td><b>(3,600)</b><small>CFO</small></td><td><b>+3,600</b><small>Prepaid rent</small></td><td></td><td class="sepl"></td><td></td><td></td><td class="sepl2"></td><td></td><td></td></tr><tr><th class="ref">6</th><td><b>+5,000</b><small>CFO</small></td><td><b>(2,000)</b><small>Inventory</small></td><td></td><td class="sepl"></td><td></td><td><b>+3,000</b><small>RE</small></td><td class="sepl2"><b>+5,000</b><small>Sales</small></td><td><b>2,000</b><small>COGS</small></td><td><b>+3,000</b></td></tr><tr><th class="ref">7</th><td><b>(400)</b><small>CFO</small></td><td></td><td></td><td class="sepl"></td><td></td><td><b>(400)</b><small>RE</small></td><td class="sepl2"></td><td><b>400</b><small>Utilities</small></td><td><b>(400)</b></td></tr><tr><th class="ref">8</th><td></td><td></td><td></td><td class="sepl"><b>+1,000</b><small>Wages payable</small></td><td></td><td><b>(1,000)</b><small>RE</small></td><td class="sepl2"></td><td><b>1,000</b><small>Wages</small></td><td><b>(1,000)</b></td></tr></tbody></table></div><div class="box nbox"><div class="boxt">Remember</div>Every row balances: the left side change equals the right side change.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 3.2</span> Teng Coffee Co.: March 31 adjustments</summary><div class="exbody"><div class="q">
+<p>Which accounts from Example 3.1 need adjusting on March 31? Calculate and map them.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+<p><b>(a) Interest</b> on the loan for 1 month:</p>
+\[ 6{,}000 \times 10\% \times \dfrac{1}{12} = \$50 \]
+<p><b>(b) Depreciation</b> for half a month (Mar 16–31):</p>
+\[ \dfrac{12{,}000}{5 \text{ yrs}} = 2{,}400/\text{yr} = 200/\text{month} \;\Rightarrow\; 200 \times 0.5 = \$100 \]
+<p><b>(c) Rent</b> used, half a month (Mar 16–31):</p>
+\[ \dfrac{3{,}600}{3} = 1{,}200/\text{month} \;\Rightarrow\; 1{,}200 \times 0.5 = \$600 \]<div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Adj. a</th><td></td><td></td><td></td><td class="sepl"><b>+50</b><small>Interest payable</small></td><td></td><td><b>(50)</b><small>RE</small></td><td class="sepl2"></td><td><b>50</b><small>Interest</small></td><td><b>(50)</b></td></tr><tr><th class="ref">Adj. b</th><td></td><td></td><td><b>+100</b><small>Acc. dep.</small></td><td class="sepl"></td><td></td><td><b>(100)</b><small>RE</small></td><td class="sepl2"></td><td><b>100</b><small>Depreciation</small></td><td><b>(100)</b></td></tr><tr><th class="ref">Adj. c</th><td></td><td><b>(600)</b><small>Prepaid rent</small></td><td></td><td class="sepl"></td><td></td><td><b>(600)</b><small>RE</small></td><td class="sepl2"></td><td><b>600</b><small>Rent</small></td><td><b>(600)</b></td></tr></tbody></table></div></div></details></div></details><details class="ex"><summary><span class="exn">Example 3.3</span> "We have tons of cash, we're doing great!" Right?</summary><div class="exbody"><div class="q">
+<p>Using Examples 3.1–3.2, Darius points to the bank balance. Is Teng Coffee Co. doing great?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \textcolor{#0891b2}{\text{Cash}} = 10{,}000 + 6{,}000 - 3{,}600 + 5{,}000 - 400 = \$17{,}000 \]
+\[ \text{NI} = 5{,}000 - 2{,}000 - 400 - 1{,}000 - 50 - 100 - 600 = \$850 \]
+\[ \text{Due within about 30 days} = \textcolor{#c026d3}{12{,}000 + 3{,}000 + 1{,}000} = \$16{,}000 \]
+\[ \text{Gross margin} = \dfrac{3{,}000}{5{,}000} = 60\% \qquad \text{Net margin} = \dfrac{850}{5{,}000} = 17\% \]
+\[ \text{D/E} = \dfrac{\textcolor{#c026d3}{6{,}000 + 50 + 15{,}000 + 1{,}000}}{\textcolor{#7c3aed}{10{,}000 + 850}} = \dfrac{22{,}050}{10{,}850} \approx 2.03 \]<div class="box ans"><div class="boxt">✓ Answer</div>Not really. Almost all the cash is already owed within a month ($16,000 vs $17,000), and most of it came from <b>financing</b> (Darius + the bank), not operations. The business is profitable, but leverage is high (D/E ≈ 2.0).</div></div></details></div></details></div></details></div></details><details class="ch" id="ch04"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="4"><span></span></label><span class="chn">Ch 04</span><span class="cht">Adjustments &amp; journal entries</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody">
+<div class="scroll"><table class="simple dc">
+<tr><th></th><th>Increase</th><th>Decrease</th><th>Normal balance</th></tr>
+<tr><td class="A"><b>Assets</b></td><td>Debit</td><td>Credit</td><td>Debit</td></tr>
+<tr><td class="A"><b>Contra assets</b> (acc. dep., AFDA)</td><td>Credit</td><td>Debit</td><td>Credit</td></tr>
+<tr><td class="L"><b>Liabilities</b></td><td>Credit</td><td>Debit</td><td>Credit</td></tr>
+<tr><td class="E"><b>Equity</b></td><td>Credit</td><td>Debit</td><td>Credit</td></tr>
+<tr><td class="R"><b>Revenues</b> (↑ equity)</td><td>Credit</td><td>Debit</td><td>Credit</td></tr>
+<tr><td class="X"><b>Expenses</b> (↓ equity)</td><td>Debit</td><td>Credit</td><td>Debit</td></tr>
+</table></div><div class="box nbox"><div class="boxt">Mnemonic: DEA-LER</div><b>DEA</b> = <b>D</b>ividends, <b>E</b>xpenses, <b>A</b>ssets → increase with a <b>debit</b>.<br>
+<b>LER</b> = <b>L</b>iabilities, <b>E</b>quity, <b>R</b>evenue → increase with a <b>credit</b>.<br>
+Always: \(\text{Total debits} = \text{Total credits}\)</div><div class="box fbox"><div class="boxt">Time allocation</div>
+\[ \text{Monthly amount} = \dfrac{\text{Total}}{\text{Months covered}} \qquad \text{Adjustment} = \text{Monthly amount} \times \text{Months elapsed} \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody">
+<h4>The 4 types of adjustments</h4>
+<div class="scroll"><table class="simple">
+<tr><th>Type</th><th>What happened</th><th>Adjusting entry</th><th>Effect</th></tr>
+<tr><td><b>Prepaid expense</b></td><td>Paid first, use later</td><td>Dr <span class="X">Expense</span> / Cr <span class="A">Prepaid</span></td><td><span class="A">A ↓</span>, <span class="X">Exp ↑</span></td></tr>
+<tr><td><b>Unearned revenue</b></td><td>Cash first, earn later</td><td>Dr <span class="L">Unearned rev.</span> / Cr <span class="R">Revenue</span></td><td><span class="L">L ↓</span>, <span class="R">Rev ↑</span></td></tr>
+<tr><td><b>Accrued expense</b></td><td>Use first, pay later</td><td>Dr <span class="X">Expense</span> / Cr <span class="L">Payable</span></td><td><span class="L">L ↑</span>, <span class="X">Exp ↑</span></td></tr>
+<tr><td><b>Accrued revenue</b></td><td>Earn first, collect later</td><td>Dr <span class="A">Receivable</span> / Cr <span class="R">Revenue</span></td><td><span class="A">A ↑</span>, <span class="R">Rev ↑</span></td></tr>
+<tr><td><b>Depreciation</b></td><td>Asset used over time</td><td>Dr <span class="X">Dep. expense</span> / Cr <span class="A">Acc. dep.</span></td><td><span class="A">Contra ↑ → A ↓</span>, <span class="X">Exp ↑</span></td></tr>
+</table></div>
+<ul>
+<li>Adjusting entries <b>never touch cash</b>.</li>
+<li>Depreciation <b>allocates cost</b> over the periods that benefit. It does <b>not</b> measure market value.</li>
+<li>Count months carefully: <b>Feb 1 → Dec 31 = 11 months</b>. Bought Dec 15 → half a month.</li>
+<li>Journal entry format: debits first, credits <b>indented</b> below, then a short explanation.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>When a prepaid payment was recorded as an asset, the adjustment is the part <b>used up</b> (the expense), not the part left.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 4.1</span> Prepaid insurance at Teng Corp</summary><div class="exbody"><div class="q">
+<p>On Apr 1, Teng Corp paid $2,400 for 12 months of insurance and recorded it as Prepaid Insurance. Year-end is Dec 31. Record the adjustment.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \dfrac{2{,}400}{12} = 200/\text{month} \times 9 \text{ months (Apr–Dec)} = \$1{,}800 \]<div class="scroll"><table class="je"><thead><tr><th>Account</th><th class="dr">Debit</th><th class="cr">Credit</th></tr></thead><tbody><tr><td><span class="X">Insurance expense</span> (+Exp, −Equity)</td><td class="dr">1,800</td><td class="cr"></td></tr><tr><td class="crline"><span class="A">Prepaid insurance</span> (−Assets)</td><td class="dr"></td><td class="cr">1,800</td></tr><tr><td colspan="3" class="jenote"><i>Recognize 9 months of insurance used</i></td></tr></tbody></table></div><div class="box nbox"><div class="boxt">Check</div>Prepaid left on the balance sheet: $2,400 − $1,800 = $600 (3 months).</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 4.2</span> Gift cards at Jonathan Inc</summary><div class="exbody"><div class="q">
+<p>Jonathan Inc has an unadjusted Unearned Revenue balance of $4,000 from gift cards. Customers redeemed $1,500 of them during the year, which hasn't been recorded yet.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="scroll"><table class="je"><thead><tr><th>Account</th><th class="dr">Debit</th><th class="cr">Credit</th></tr></thead><tbody><tr><td><span class="L">Unearned revenue</span> (−Liabilities)</td><td class="dr">1,500</td><td class="cr"></td></tr><tr><td class="crline"><span class="R">Sales revenue</span> (+Rev, +Equity)</td><td class="dr"></td><td class="cr">1,500</td></tr><tr><td colspan="3" class="jenote"><i>Recognize revenue on redeemed gift cards</i></td></tr></tbody></table></div></div></details></div></details><details class="ex"><summary><span class="exn">Example 4.3</span> Unpaid wages</summary><div class="exbody"><div class="q">
+<p>At Dec 31, Teng Corp employees have earned $2,000 of wages that haven't been paid or recorded.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="scroll"><table class="je"><thead><tr><th>Account</th><th class="dr">Debit</th><th class="cr">Credit</th></tr></thead><tbody><tr><td><span class="X">Wage expense</span></td><td class="dr">2,000</td><td class="cr"></td></tr><tr><td class="crline"><span class="L">Wages payable</span></td><td class="dr"></td><td class="cr">2,000</td></tr><tr><td colspan="3" class="jenote"><i>Accrue December wages</i></td></tr></tbody></table></div></div></details></div></details><details class="ex"><summary><span class="exn">Example 4.4</span> Accrued revenue</summary><div class="exbody"><div class="q">
+<p>Darius finished $3,000 of consulting work for a client in December but will only send the invoice in January.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="scroll"><table class="je"><thead><tr><th>Account</th><th class="dr">Debit</th><th class="cr">Credit</th></tr></thead><tbody><tr><td><span class="A">Accounts receivable</span></td><td class="dr">3,000</td><td class="cr"></td></tr><tr><td class="crline"><span class="R">Consulting revenue</span></td><td class="dr"></td><td class="cr">3,000</td></tr><tr><td colspan="3" class="jenote"><i>Revenue earned in December</i></td></tr></tbody></table></div></div></details></div></details><details class="ex"><summary><span class="exn">Example 4.5</span> Half-month depreciation</summary><div class="exbody"><div class="q">
+<p>On Dec 16, Jonathan Inc bought an oven for $24,000 (4-year life, no residual). Year-end is Dec 31.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \dfrac{24{,}000}{48 \text{ months}} = 500/\text{month} \times 0.5 = \$250 \]<div class="scroll"><table class="je"><thead><tr><th>Account</th><th class="dr">Debit</th><th class="cr">Credit</th></tr></thead><tbody><tr><td><span class="X">Depreciation expense</span></td><td class="dr">250</td><td class="cr"></td></tr><tr><td class="crline"><span class="A">Accumulated depreciation</span> (+Contra, −Assets)</td><td class="dr"></td><td class="cr">250</td></tr><tr><td colspan="3" class="jenote"><i>Half a month of depreciation</i></td></tr></tbody></table></div></div></details></div></details><details class="ex"><summary><span class="exn">Example 4.6</span> Accrued interest</summary><div class="exbody"><div class="q">
+<p>Teng Corp borrowed $10,000 at 6% per year on Oct 1. Interest is paid at maturity. Record the Dec 31 adjustment.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ 10{,}000 \times 6\% \times \dfrac{3}{12} = \$150 \]<div class="scroll"><table class="je"><thead><tr><th>Account</th><th class="dr">Debit</th><th class="cr">Credit</th></tr></thead><tbody><tr><td><span class="X">Interest expense</span></td><td class="dr">150</td><td class="cr"></td></tr><tr><td class="crline"><span class="L">Interest payable</span></td><td class="dr"></td><td class="cr">150</td></tr><tr><td colspan="3" class="jenote"><i>Accrue 3 months of interest</i></td></tr></tbody></table></div></div></details></div></details></div></details></div></details><details class="ch" id="ch05"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="5"><span></span></label><span class="chn">Ch 05</span><span class="cht">Analysing cash flows</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Statement of cash flows</div>
+\[ \Delta\textcolor{#0891b2}{\text{Cash}} = \text{CFO} + \text{CFI} + \text{CFF} \]</div><div class="box fbox"><div class="boxt">Accrual → cash (Δ = end − begin)</div>
+\[ \textcolor{#16a34a}{\text{Cash collected from customers}} = \text{Revenue} - \Delta\textcolor{#0891b2}{\text{AR}} + \Delta\textcolor{#c026d3}{\text{Unearned revenue}} \]
+\[ \textcolor{#ea580c}{\text{Cash paid to suppliers}} = \text{COGS} + \Delta\textcolor{#0891b2}{\text{Inventory}} - \Delta\textcolor{#c026d3}{\text{Accounts payable}} \]</div><div class="box fbox"><div class="boxt">Free cash flow</div>
+\[ \text{Free cash flow} = \text{CFO} - \underbrace{(\text{Capex} - \text{Proceeds from selling PPE})}_{\text{net capital expenditure}} \]</div><div class="box fbox"><div class="boxt">Indirect method (CFO)</div>
+\[ \text{CFO} = \text{NI} + \textcolor{#ea580c}{\text{Depreciation}} + \textcolor{#ea580c}{\text{Losses}} - \textcolor{#16a34a}{\text{Gains}} - \Delta\textcolor{#0891b2}{\text{Current assets}} + \Delta\textcolor{#c026d3}{\text{Current liabilities}} \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody">
+<h4>Where does it go?</h4>
+<div class="scroll"><table class="simple">
+<tr><th>Item</th><th>US GAAP</th><th>IFRS</th></tr>
+<tr><td>Interest paid</td><td>CFO</td><td>CFO <i>or</i> CFF</td></tr>
+<tr><td>Dividends paid</td><td>CFF</td><td>CFF <i>or</i> CFO</td></tr>
+<tr><td>Interest / dividends received</td><td>CFO</td><td>CFO <i>or</i> CFI</td></tr>
+<tr><td>Buy / sell PPE, acquire businesses or intangibles, buy / sell investments</td><td colspan="2">CFI</td></tr>
+<tr><td>Borrow / repay debt, issue / repurchase own shares</td><td colspan="2">CFF</td></tr>
+</table></div>
+<h4>Reading the sign pattern</h4>
+<div class="scroll"><table class="simple">
+<tr><th>Profile</th><th>CFO</th><th>CFI</th><th>CFF</th></tr>
+<tr><td>Start-up burning cash</td><td class="X">−</td><td class="X">−</td><td class="R">+ (raising money)</td></tr>
+<tr><td>Heavy grower (building data centres, factories)</td><td class="R">+</td><td class="X">− − (big)</td><td>small ±</td></tr>
+<tr><td>Mature cash cow</td><td class="R">+ +</td><td>± (may sell investments)</td><td class="X">− − (buybacks, dividends)</td></tr>
+</table></div>
+<ul>
+<li>An expense recorded but not yet paid makes <b>NI lower than CFO</b>. The increase in the liability is <b>added back</b> under the indirect method.</li>
+<li>Free cash flow is the cash left after keeping up and growing the asset base. It can pay dividends, fund buybacks, repay debt or fund new projects.</li>
+<li>Gross and net profit margins help identify a business. Digital or advertising firms have very high gross margins, retailers low ones.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>Indirect method signs: an <span class="A">asset</span> going <b>up</b> means you <b>subtract</b> (cash was tied up). A <span class="L">liability</span> going <b>up</b> means you <b>add</b> (cash not yet paid).</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 5.1</span> Cash collected by Jonathan Inc</summary><div class="exbody"><div class="q">
+<p>Jonathan Inc's revenue was $1,000. Accounts receivable rose from $100 to $150, and unearned revenue rose from $20 to $30. How much cash was collected from customers?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ 1{,}000 - \underbrace{(150 - 100)}_{\Delta \textcolor{#0891b2}{\text{AR}} = 50} + \underbrace{(30 - 20)}_{\Delta \textcolor{#c026d3}{\text{Unearned}} = 10} = \$960 \]<div class="box ans"><div class="boxt">✓ Answer</div>$960. $50 of revenue wasn't collected yet, and $10 was collected before it was earned.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 5.2</span> Classify Teng Corp's cash flows</summary><div class="exbody"><div class="q">
+<p>(a) repurchased own shares $30; (b) issued long-term debt $40; (c) paid interest $5; (d) paid dividends $8; (e) bought equipment $70; (f) acquired a small business $12; (g) collected $200 from customers.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+<div class="scroll"><table class="simple"><tr><th></th><th>CFO</th><th>CFI</th><th>CFF</th></tr>
+<tr><td>(a) Share buyback</td><td></td><td></td><td class="X">− 30</td></tr>
+<tr><td>(b) Issue debt</td><td></td><td></td><td class="R">+ 40</td></tr>
+<tr><td>(c) Interest paid</td><td class="X">− 5</td><td></td><td>(or here under IFRS)</td></tr>
+<tr><td>(d) Dividends paid</td><td></td><td></td><td class="X">− 8</td></tr>
+<tr><td>(e) Buy equipment</td><td></td><td class="X">− 70</td><td></td></tr>
+<tr><td>(f) Acquire business</td><td></td><td class="X">− 12</td><td></td></tr>
+<tr><td>(g) Collect from customers</td><td class="R">+ 200</td><td></td><td></td></tr></table></div></div></details></div></details><details class="ex"><summary><span class="exn">Example 5.3</span> Free cash flow</summary><div class="exbody"><div class="q">
+<p>Teng Corp: CFO $500. It spent $300 on new PPE and sold old PPE for $50. Find free cash flow.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{FCF} = 500 - (300 - 50) = \$250 \]<div class="box ans"><div class="boxt">✓ Answer</div>$250 of cash is left for dividends, buybacks, debt repayment or new projects.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 5.4</span> Who is who?</summary><div class="exbody"><div class="q">
+<p>Match each profile to: a start-up (Teng Robotics), a heavy grower (Jonathan Cloud), a mature cash cow (Darius Phones).</p>
+<div class="scroll"><table class="simple"><tr><th></th><th>CFO</th><th>CFI</th><th>CFF</th></tr>
+<tr><td>Firm A</td><td>(200)</td><td>(100)</td><td>+350</td></tr>
+<tr><td>Firm B</td><td>+900</td><td>+100</td><td>(1,000)</td></tr>
+<tr><td>Firm C</td><td>+600</td><td>(800)</td><td>+150</td></tr></table></div></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="box ans"><div class="boxt">✓ Answer</div>A = Teng Robotics: losing cash and funded by investors. B = Darius Phones: lots of CFO, returns cash to shareholders. C = Jonathan Cloud: investing more than it earns in capex.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 5.5</span> Indirect method at Darius Corp</summary><div class="exbody"><div class="q">
+<p>NI $100 · depreciation $30 · loss on sale of equipment $10 · AR ↑ $20 · inventory ↓ $5 · AP ↑ $15 · bonus expense $40, of which only $32 was paid (accrued bonus ↑ $8). Find CFO.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{CFO} = 100 + \textcolor{#ea580c}{30} + \textcolor{#ea580c}{10} - \textcolor{#0891b2}{20} + \textcolor{#0891b2}{5} + \textcolor{#c026d3}{15} + \textcolor{#c026d3}{8} = \$148 \]<div class="box nbox"><div class="boxt">Why +8?</div>The bonus cut NI by $40 but only $32 of cash left, so $8 is added back. That's the same idea as an accrued severance liability.</div></div></details></div></details></div></details></div></details><details class="ch" id="ch06"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="6"><span></span></label><span class="chn">Ch 06</span><span class="cht">Financial statement analysis</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">DuPont analysis</div>
+\[ \text{ROE} = \underbrace{\dfrac{\text{NI}}{\text{Revenue}}}_{\text{Net profit margin}} \times \underbrace{\dfrac{\text{Revenue}}{\text{Avg. total assets}}}_{\text{Total asset turnover}} \times \underbrace{\dfrac{\text{Avg. total assets}}{\text{Avg. equity}}}_{\text{Financial leverage}} \]
+\[ \text{ROA} = \dfrac{\text{NI}}{\text{Avg. total assets}} = \text{NPM} \times \text{TAT} \qquad \text{ROE} = \text{ROA} \times \text{FL} \]</div><div class="box fbox"><div class="boxt">Rearrangements for missing values</div>
+\[ \text{NPM} = \dfrac{\text{ROA}}{\text{TAT}} \qquad \text{TAT} = \dfrac{\text{ROA}}{\text{NPM}} \qquad \text{ROA} = \dfrac{\text{ROE}}{\text{FL}} \]</div><div class="box fbox"><div class="boxt">Working capital & cash conversion cycle</div>
+\[ \text{Inventory turnover} = \dfrac{\text{COGS}}{\text{Avg. inventory}} \qquad \text{DIO} = \dfrac{365}{\text{Inventory turnover}} \]
+\[ \text{AR turnover} = \dfrac{\text{Revenue}}{\text{Avg. AR}} \qquad \text{DSO} = \dfrac{365}{\text{AR turnover}} \]
+\[ \text{AP turnover} = \dfrac{\text{COGS}}{\text{Avg. AP}} \qquad \text{DPO} = \dfrac{365}{\text{AP turnover}} \]
+\[ \text{Cash conversion cycle} = \text{DIO} + \text{DSO} - \text{DPO} \]</div><div class="box fbox"><div class="boxt">Leverage link</div>
+\[ \text{D/E} = \dfrac{\textcolor{#c026d3}{L}}{\textcolor{#7c3aed}{E}} = \dfrac{\textcolor{#0891b2}{A} - \textcolor{#7c3aed}{E}}{\textcolor{#7c3aed}{E}} = \dfrac{\textcolor{#0891b2}{A}}{\textcolor{#7c3aed}{E}} - 1 \;\approx\; \text{FL} - 1 \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody">
+<ul>
+<li><b>DuPont</b> splits ROE into <span class="R">profitability</span> (NPM), <span class="A">efficiency</span> (TAT) and <span class="L">leverage</span> (FL). To compare two firms, find the driver with the <b>biggest gap</b>.</li>
+<li>Business model shows up in the ratios. Fast-moving, trend-driven retail means high turnover. Premium or classic goods mean slower turnover, maybe higher margin.</li>
+<li><b>FL = 1.9</b> means $1.90 of assets per $1 of equity, so $0.90 of liabilities per $1 of equity.</li>
+<li>Very high FL isn't always distress. Large share buybacks shrink equity and push FL up.</li>
+<li>A <b>negative CCC</b> means the firm collects from customers <i>before</i> it pays suppliers. That's a working-capital advantage.</li>
+<li>DIO is often the main driver of CCC differences. Faster inventory → higher TAT → higher ROE.</li>
+<li>FL − 1 ≈ D/E only approximately: FL uses <b>averages</b>, D/E uses <b>end-of-period</b> balances. Big changes during the year break the approximation.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>Watch the rounding instructions (e.g. one decimal place, nearest day) and use a <b>365-day</b> year unless told otherwise.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 6.1</span> Fill in the DuPont table</summary><div class="exbody"><div class="q">
+<div class="scroll"><table class="simple"><tr><th></th><th>Jonathan Inc</th><th>Teng Corp</th></tr>
+<tr><td>Net profit margin</td><td><b>A1 ?</b></td><td>5.0%</td></tr>
+<tr><td>Total asset turnover</td><td>0.8</td><td><b>B1 ?</b></td></tr>
+<tr><td>ROA</td><td><b>A2 ?</b></td><td>10.0%</td></tr>
+<tr><td>Financial leverage</td><td>2.0</td><td>1.5</td></tr>
+<tr><td>ROE</td><td>16.0%</td><td><b>B2 ?</b></td></tr></table></div></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{A2: ROA} = \dfrac{\text{ROE}}{\text{FL}} = \dfrac{16\%}{2.0} = 8.0\% \qquad \text{A1: NPM} = \dfrac{\text{ROA}}{\text{TAT}} = \dfrac{8\%}{0.8} = 10.0\% \]
+\[ \text{B1: TAT} = \dfrac{\text{ROA}}{\text{NPM}} = \dfrac{10\%}{5\%} = 2.0 \qquad \text{B2: ROE} = \text{ROA} \times \text{FL} = 10\% \times 1.5 = 15.0\% \]<div class="box nbox"><div class="boxt">Order matters</div>Solve A2 before A1: you need ROA first.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 6.2</span> Interpret the DuPont results</summary><div class="exbody"><div class="q">
+<p>Using 6.1: which firm performed better, and what drives the difference?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+<ul><li>ROE is similar (16% vs 15%), but the two get there in opposite ways.</li>
+<li><b class="R">Jonathan Inc</b> has a higher margin (10% vs 5%) and slightly more leverage. Think premium products with fewer sales.</li>
+<li><b class="A">Teng Corp</b> has much higher turnover (2.0 vs 0.8). Think a discount retailer, low margin and high volume.</li></ul><div class="box ans"><div class="boxt">✓ Answer</div>Jonathan Inc edges ahead on ROE, helped partly by higher leverage (more risk). The biggest differences are margin vs turnover, which reflect different business models.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 6.3</span> Cash conversion cycle</summary><div class="exbody"><div class="q">
+<div class="scroll"><table class="simple"><tr><th></th><th>Jonathan Inc</th><th>Teng Corp</th></tr>
+<tr><td>Inventory turnover</td><td>5.0</td><td>18.25</td></tr>
+<tr><td>AR turnover</td><td>36.5</td><td>73.0</td></tr>
+<tr><td>DPO</td><td>30 days</td><td>45 days</td></tr></table></div></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Jonathan: } \dfrac{365}{5} + \dfrac{365}{36.5} - 30 = 73 + 10 - 30 = 53 \text{ days} \]
+\[ \text{Teng: } \dfrac{365}{18.25} + \dfrac{365}{73} - 45 = 20 + 5 - 45 = -20 \text{ days} \]<div class="box ans"><div class="boxt">✓ Answer</div>Teng Corp gets paid by customers 20 days <i>before</i> paying its suppliers. The difference comes mainly from inventory days (73 vs 20).</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 6.4</span> From FL to D/E</summary><div class="exbody"><div class="q">
+<p>A friend says: "Teng Corp's financial leverage is 2.5, so its D/E must be about 1.5." Agree?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{D/E} \approx \text{FL} - 1 = 2.5 - 1 = 1.5 \]<div class="box ans"><div class="boxt">✓ Answer</div>Roughly yes, as long as balances didn't change much during the year. FL uses averages and D/E uses year-end balances.</div></div></details></div></details></div></details></div></details><details class="ch" id="ch07"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="7"><span></span></label><span class="chn">Ch 07</span><span class="cht">Revenues &amp; receivables</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box nbox"><div class="boxt">5-step revenue recognition</div>
+<ol>
+<li><b>Identify the contract</b> with a customer</li>
+<li><b>Identify the performance obligations</b> (POs)</li>
+<li><b>Determine the transaction price</b> (net of discounts, excluding sales tax)</li>
+<li><b>Allocate the price</b> to the POs</li>
+<li><b>Recognize revenue</b> when (or as) each PO is satisfied, i.e. control transfers</li>
+</ol></div><div class="box fbox"><div class="boxt">Discounts</div>
+\[ \text{Transaction price} = \text{List price} \times (1 - \text{Discount \%}) \]
+\[ \textcolor{#ea580c}{\text{COGS}} = \text{Regular price} \times (1 - \text{Gross margin \% on regular price}) \]</div><div class="box fbox"><div class="boxt">Percentage of completion</div>
+\[ \%\text{ complete}_t = \dfrac{\text{Costs incurred in year } t}{\text{Total expected costs}} \]
+\[ \textcolor{#16a34a}{\text{Revenue}_t} = \%\text{ complete}_t \times \text{Contract price} \qquad \text{Profit}_t = \textcolor{#16a34a}{\text{Revenue}_t} - \textcolor{#ea580c}{\text{Costs}_t} \]</div><div class="box fbox"><div class="boxt">Allowance for doubtful accounts (aging method)</div>
+\[ \text{Required AFDA} = \sum \big(\text{AR in age bucket} \times \text{\% uncollectible}\big) \]
+\[ \textcolor{#ea580c}{\text{Bad debt expense}} = \text{Required AFDA} - \text{Existing AFDA (credit balance)} \]
+\[ \textcolor{#0891b2}{\text{AR, net}} = \text{AR, gross} - \text{AFDA} \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody">
+<ul>
+<li><b>In-store</b> sale: revenue at checkout. <b>Online</b>: revenue when the customer <b>receives</b> it (control transfers then).</li>
+<li>Shipping is usually a <i>fulfilment activity</i>, not a separate PO, unless it's sold as its own service.</li>
+<li><b>Sales tax</b> is collected for the government, so it's a liability, not revenue.</li>
+<li><b>Right of return</b>: if material, estimate expected returns. Recognize less revenue and set up a <span class="L">refund liability</span>.</li>
+<li><b>Gift cards</b>: cash in → <span class="L">unearned revenue</span>. Redeemed → <span class="R">revenue</span>. <b>Breakage</b> (balances expected never to be used) → revenue in proportion to redemptions.</li>
+<li><b>Write-off</b> of a bad account: AR ↓ and AFDA ↓. Net AR, expenses and NI don't change. The expense was already recognized when the allowance was set up.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>If AFDA has a <b>debit</b> balance before adjusting (write-offs exceeded the allowance), you <b>add</b> it: Bad debt expense = Required + debit balance.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 7.1</span> When does Teng Apparel recognize revenue?</summary><div class="exbody"><div class="q">
+<p>Darius buys an $80 hoodie from Teng Apparel. (a) In store, paying at the till. (b) Online on Monday, shipped Tuesday, delivered Friday.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+<ul><li>Step 1: contract at checkout (in store) or when the online order is accepted.</li>
+<li>Step 2: one PO, the hoodie. Shipping is fulfilment.</li>
+<li>Step 3: $80 (excluding tax).</li>
+<li>Step 4: 100% to the hoodie.</li>
+<li>Step 5: when control transfers.</li></ul><div class="box ans"><div class="boxt">✓ Answer</div>(a) At checkout. (b) On <b>Friday</b>, when Darius receives it. Record COGS and remove inventory at the same time.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 7.2</span> Employee discount</summary><div class="exbody"><div class="q">
+<p>A Teng Apparel employee gets 20% off a jacket with a regular price of $200. Teng's gross margin on regular prices is 60%. Map the cash sale.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Price} = 200 \times (1 - 20\%) = \$160 \qquad \textcolor{#ea580c}{\text{COGS}} = 200 \times (1 - 60\%) = \$80 \]
+\[ \text{Gross profit} = 160 - 80 = \$80 \]<div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Sale</th><td><b>+160</b><small>CFO</small></td><td><b>(80)</b><small>Inventory</small></td><td></td><td class="sepl"></td><td></td><td><b>+80</b><small>RE</small></td><td class="sepl2"><b>+160</b><small>Sales</small></td><td><b>80</b><small>COGS</small></td><td><b>+80</b></td></tr></tbody></table></div><div class="box nbox"><div class="boxt">Remember</div>Step 1 (the contract includes the discount) and Step 3 (price is net of the discount) are what change.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 7.3</span> Gift card breakage at Jonathan Inc</summary><div class="exbody"><div class="q">
+<p>Jonathan Inc decides $1,000 of gift card balances will never be redeemed and recognizes it as revenue.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Breakage</th><td></td><td></td><td></td><td class="sepl"><b>(1,000)</b><small>Unearned rev.</small></td><td></td><td><b>+1,000</b><small>RE</small></td><td class="sepl2"><b>+1,000</b><small>Revenue</small></td><td></td><td><b>+1,000</b></td></tr></tbody></table></div></div></details></div></details><details class="ex"><summary><span class="exn">Example 7.4</span> Percentage of completion: Teng Construction</summary><div class="exbody"><div class="q">
+<p>Contract price $1,000,000, total expected costs $800,000. Costs incurred: Y1 $200,000 · Y2 $400,000 · Y3 $200,000.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+<div class="scroll"><table class="simple"><tr><th>Year</th><th>Costs</th><th>% complete</th><th class="R">Revenue</th><th>Profit</th></tr>
+<tr><td>1</td><td>200,000</td><td>25%</td><td>250,000</td><td>50,000</td></tr>
+<tr><td>2</td><td>400,000</td><td>50%</td><td>500,000</td><td>100,000</td></tr>
+<tr><td>3</td><td>200,000</td><td>25%</td><td>250,000</td><td>50,000</td></tr>
+<tr><th>Total</th><th>800,000</th><th>100%</th><th>1,000,000</th><th>200,000</th></tr></table></div>
+\[ \text{e.g. Y1: } \dfrac{200{,}000}{800{,}000} = 25\% \times 1{,}000{,}000 = 250{,}000 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 7.5</span> Aging analysis at Darius Supplies</summary><div class="exbody"><div class="q">
+<p>Before adjusting, AFDA has a $300 credit balance.</p>
+<div class="scroll"><table class="simple"><tr><th>Age</th><th>AR</th><th>% uncollectible</th></tr>
+<tr><td>0–30 days</td><td>10,000</td><td>1%</td></tr><tr><td>31–60</td><td>4,000</td><td>5%</td></tr>
+<tr><td>61–90</td><td>2,000</td><td>10%</td></tr><tr><td>Over 90</td><td>1,000</td><td>50%</td></tr></table></div></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Required} = 100 + 200 + 200 + 500 = \$1{,}000 \]
+\[ \textcolor{#ea580c}{\text{Bad debt expense}} = 1{,}000 - 300 = \$700 \qquad \textcolor{#0891b2}{\text{AR, net}} = 17{,}000 - 1{,}000 = \$16{,}000 \]<div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Adjust</th><td></td><td></td><td><b>+700</b><small>AFDA</small></td><td class="sepl"></td><td></td><td><b>(700)</b><small>RE</small></td><td class="sepl2"></td><td><b>700</b><small>Bad debt</small></td><td><b>(700)</b></td></tr></tbody></table></div></div></details></div></details><details class="ex"><summary><span class="exn">Example 7.6</span> Writing off the over-90 accounts</summary><div class="exbody"><div class="q">
+<p>Continuing 7.5: Darius Supplies writes off the $1,000 of accounts over 90 days. Map it. What happens to net AR?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Write-off</th><td></td><td><b>(1,000)</b><small>AR</small></td><td><b>(1,000)</b><small>AFDA</small></td><td class="sepl"></td><td></td><td></td><td class="sepl2"></td><td></td><td></td></tr></tbody></table></div><div class="box ans"><div class="boxt">✓ Answer</div>Net AR = (17,000 − 1,000) − (1,000 − 1,000) = $16,000, unchanged. No expense and no effect on NI.</div></div></details></div></details></div></details></div></details><details class="ch" id="ch08"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="8"><span></span></label><span class="chn">Ch 08</span><span class="cht">Inventories</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Inventory ratios</div>
+\[ \text{Avg. inventory} = \dfrac{\text{Inv}_{\text{begin}} + \text{Inv}_{\text{end}}}{2} \qquad \text{Inventory turnover} = \dfrac{\textcolor{#ea580c}{\text{COGS}}}{\text{Avg. inventory}} \]
+\[ \text{Days in inventory} = \dfrac{365}{\text{Inventory turnover}} \]</div><div class="box fbox"><div class="boxt">Goods available & average cost</div>
+\[ \text{Beginning inventory} + \text{Purchases} = \text{Goods available for sale} = \textcolor{#ea580c}{\text{COGS}} + \text{Ending inventory} \]
+\[ \text{Average cost per unit} = \dfrac{\text{Cost of goods available}}{\text{Units available}} \]</div><div class="box fbox"><div class="boxt">LIFO → FIFO conversion</div>
+\[ \text{Inv}_{\text{FIFO}} = \text{Inv}_{\text{LIFO}} + \text{LIFO reserve} \qquad \textcolor{#ea580c}{\text{COGS}}_{\text{FIFO}} = \textcolor{#ea580c}{\text{COGS}}_{\text{LIFO}} - \Delta\text{LIFO reserve} \]</div><div class="box fbox"><div class="boxt">Manufacturing flow (RM → WIP → FG)</div>
+\[ \textbf{RM:}\;\; \text{Begin} + \text{Purchases} - \text{RM used} = \text{End} \]
+\[ \textbf{WIP:}\;\; \text{Begin} + \text{RM used} + \text{Conversion costs} - \text{Cost of goods manufactured} = \text{End} \]
+\[ \textbf{FG:}\;\; \text{Begin} + \text{Cost of goods manufactured} - \textcolor{#ea580c}{\text{COGS}} = \text{End} \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody">
+<div class="scroll"><table class="simple"><tr><th>Method</th><th>COGS uses…</th><th>Ending inventory is…</th><th>Rising prices →</th></tr>
+<tr><td><b>FIFO</b></td><td>oldest costs</td><td>newest costs</td><td>lower COGS, <span class="R">higher NI</span>, higher inventory</td></tr>
+<tr><td><b>LIFO</b></td><td>newest costs</td><td>oldest costs</td><td>higher COGS, <span class="X">lower NI</span>, lower inventory</td></tr>
+<tr><td><b>Average</b></td><td>blended cost</td><td>blended cost</td><td>in between</td></tr></table></div>
+<ul>
+<li>FIFO inventory &gt; LIFO inventory ⇒ prices have been <b>rising</b>.</li>
+<li>LIFO is allowed under US GAAP but <b>not under IFRS</b>.</li>
+<li>Inventory is carried at the <b>lower of cost and net realizable value</b>.</li>
+<li>Switching LIFO → FIFO usually <b>increases</b> days in inventory (bigger inventory, slightly smaller COGS).</li>
+<li>Inventory ratios should use the cost of <b>products</b> only. If "cost of sales" includes services, turnover is overstated and days are understated.</li>
+<li>Manufacturing questions: <b>work backwards</b> from COGS: FG → WIP → RM.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>Under FIFO/LIFO, list the layers you sell <b>one by one</b> until you reach the units sold. Then ending inventory = goods available − COGS, which is a good check.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 8.1</span> Days in inventory at Teng Corp</summary><div class="exbody"><div class="q">
+<p>COGS $730. Inventory: $90 at the start of the year, $110 at the end.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Avg} = \dfrac{90 + 110}{2} = 100 \qquad \text{Turnover} = \dfrac{730}{100} = 7.3 \qquad \text{Days} = \dfrac{365}{7.3} = 50 \text{ days} \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 8.2</span> FIFO vs LIFO vs average at Jonathan Inc</summary><div class="exbody"><div class="q">
+<div class="scroll"><table class="simple"><tr><th></th><th>Units</th><th>Unit cost</th><th>Total</th></tr>
+<tr><td>Beginning inventory</td><td>100</td><td>$10</td><td>$1,000</td></tr>
+<tr><td>Purchase 1</td><td>100</td><td>$12</td><td>$1,200</td></tr>
+<tr><td>Purchase 2</td><td>100</td><td>$14</td><td>$1,400</td></tr>
+<tr><th>Goods available</th><th>300</th><th></th><th>$3,600</th></tr></table></div>
+<p>Jonathan Inc sells <b>200 units</b>. Find COGS and ending inventory under each method.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+<p><b>FIFO</b> (sell oldest first):</p>
+\[ \textcolor{#ea580c}{\text{COGS}} = 100 \times 10 + 100 \times 12 = \$2{,}200 \qquad \text{End inv} = 100 \times 14 = \$1{,}400 \]
+<p><b>LIFO</b> (sell newest first):</p>
+\[ \textcolor{#ea580c}{\text{COGS}} = 100 \times 14 + 100 \times 12 = \$2{,}600 \qquad \text{End inv} = 100 \times 10 = \$1{,}000 \]
+<p><b>Average cost</b>:</p>
+\[ \dfrac{3{,}600}{300} = \$12/\text{unit} \qquad \textcolor{#ea580c}{\text{COGS}} = 200 \times 12 = \$2{,}400 \qquad \text{End inv} = 100 \times 12 = \$1{,}200 \]<div class="box nbox"><div class="boxt">Check</div>Each pair adds to $3,600 (goods available). Prices are rising, so FIFO gives the lowest COGS.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 8.3</span> Convert Teng Corp from LIFO to FIFO</summary><div class="exbody"><div class="q">
+<p>Teng Corp (LIFO): inventory $80 at the start of the year and $100 at the end; COGS $500. LIFO reserve: $20 at the start, $30 at the end. Compare days in inventory under LIFO and FIFO.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{LIFO: } \dfrac{500}{(80 + 100)/2} = \dfrac{500}{90} = 5.56 \;\Rightarrow\; \dfrac{365}{5.56} \approx 65.7 \text{ days} \]
+\[ \text{FIFO inv: } 80 + 20 = 100,\;\; 100 + 30 = 130 \;\Rightarrow\; \text{avg} = 115 \qquad \textcolor{#ea580c}{\text{COGS}}_{\text{FIFO}} = 500 - (30 - 20) = 490 \]
+\[ \text{FIFO: } \dfrac{490}{115} = 4.26 \;\Rightarrow\; \dfrac{365}{4.26} \approx 85.7 \text{ days} \]<div class="box ans"><div class="boxt">✓ Answer</div>Days in inventory rise from about 66 (LIFO) to about 86 (FIFO). A positive and growing reserve means prices are rising.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 8.4</span> Manufacturing: how much raw material did Darius Furniture buy?</summary><div class="exbody"><div class="q">
+<div class="scroll"><table class="simple"><tr><th></th><th>RM</th><th>WIP</th><th>FG</th></tr>
+<tr><td>Begin</td><td>10</td><td>20</td><td>30</td></tr><tr><td>End</td><td>15</td><td>25</td><td>20</td></tr></table></div>
+<p>Conversion costs $50. COGS $100. Find raw materials purchased.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{1. FG: } \text{COGM} = \text{COGS} - \text{FG}_{\text{begin}} + \text{FG}_{\text{end}} = 100 - 30 + 20 = 90 \]
+\[ \text{2. WIP: } \text{RM used} = \text{COGM} + \text{WIP}_{\text{end}} - \text{WIP}_{\text{begin}} - \text{Conversion} = 90 + 25 - 20 - 50 = 45 \]
+\[ \text{3. RM: } \text{Purchases} = \text{RM used} + \text{RM}_{\text{end}} - \text{RM}_{\text{begin}} = 45 + 15 - 10 = 50 \]<div class="box ans"><div class="boxt">✓ Answer</div>Raw materials purchased = $50</div></div></details></div></details></div></details></div></details><details class="ch" id="ch09"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="9"><span></span></label><span class="chn">Ch 09</span><span class="cht">Long-lived operating assets</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Depreciation</div>
+\[ \textcolor{#ea580c}{\text{Straight-line}} = \dfrac{\text{Cost} - \text{Residual value}}{\text{Useful life}} \]
+\[ \text{DDB rate} = \dfrac{2}{\text{Useful life}} \qquad \textcolor{#ea580c}{\text{DDB expense}} = \text{DDB rate} \times \text{Book value at start of year} \]
+\[ \textcolor{#0891b2}{\text{Book (carrying) value}} = \text{Cost} - \text{Accumulated depreciation} \]</div><div class="box fbox"><div class="boxt">Change in estimate (prospective)</div>
+\[ \textcolor{#ea580c}{\text{New depreciation}} = \dfrac{\text{Current book value} - \text{New residual}}{\text{Remaining useful life}} \]</div><div class="box fbox"><div class="boxt">Impairment (IFRS)</div>
+\[ \text{Recoverable amount} = \max\big(\text{Value in use},\; \text{Fair value} - \text{Costs to sell}\big) \]
+\[ \textcolor{#ea580c}{\text{Impairment loss}} = \text{Carrying amount} - \text{Recoverable amount} \quad (\text{only if} > 0) \]</div><div class="box fbox"><div class="boxt">Disposal</div>
+\[ \text{Gain (loss) on sale} = \text{Proceeds} - \text{Carrying amount} \]</div><div class="box fbox"><div class="boxt">Goodwill</div>
+\[ \textcolor{#0891b2}{\text{Goodwill}} = \text{Purchase price} - \big(\text{FV of identifiable assets} - \text{Liabilities assumed}\big) \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody">
+<ul>
+<li><b>DDB</b> ignores residual value in the rate calculation, but never depreciate below residual. DDB gives <b>higher</b> expense early on, straight-line gives lower.</li>
+<li><b>Change in estimate</b> (life or residual) is <b>prospective</b>: past years aren't restated. Spread the <i>remaining</i> book value over the <i>remaining</i> life.</li>
+<li>Remaining life = <b>new total life − years already used</b>.</li>
+<li><b>Impairment</b>: compare the carrying amount with the recoverable amount (the <b>higher</b> of value in use and FV less costs to sell). After an impairment, depreciate the <b>new</b> carrying amount over the remaining life.</li>
+<li><b>Selling</b>: remove the <b>cost</b> and the <b>accumulated depreciation</b>. Cash in goes to <b>CFI</b>. A loss is <b>added back</b> (or a gain subtracted) in indirect-method CFO.</li>
+<li><b>Goodwill</b> is what's paid above the fair value of net identifiable assets (brand, customers, synergies). It is <b>not amortized</b>; it's tested for impairment every year.</li>
+<li>Debt assumed in an acquisition is a liability assumed, even if it's repaid right after closing.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>Impairment uses the <b>higher</b> of the two recoverable values, not the lower.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 9.1</span> Straight-line vs DDB at Teng Corp</summary><div class="exbody"><div class="q">
+<p>Teng Corp buys a machine for $100,000 (10-year life, $10,000 residual) at the start of Year 1. Which method gives lower Year-1 depreciation?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{SL} = \dfrac{100{,}000 - 10{,}000}{10} = \$9{,}000 \]
+\[ \text{DDB rate} = \dfrac{2}{10} = 20\% \;\Rightarrow\; 20\% \times 100{,}000 = \$20{,}000 \]<div class="box ans"><div class="boxt">✓ Answer</div>Straight-line gives the lower Year-1 depreciation ($9,000 vs $20,000).</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 9.2</span> Change in estimate</summary><div class="exbody"><div class="q">
+<p>After 4 years (straight-line), Teng Corp decides the machine will last <b>12 years in total</b> with <b>no residual</b>. New annual depreciation from Year 5?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Acc. dep.} = 9{,}000 \times 4 = 36{,}000 \qquad \text{Book value} = 100{,}000 - 36{,}000 = 64{,}000 \]
+\[ \text{Remaining life} = 12 - 4 = 8 \qquad \textcolor{#ea580c}{\text{New dep.}} = \dfrac{64{,}000 - 0}{8} = \$8{,}000/\text{yr} \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 9.3</span> Impairment test at end of Year 6</summary><div class="exbody"><div class="q">
+<p>Demand drops. At the end of Year 6, value in use is $40,000 and fair value less costs to sell is $42,000. Is the machine impaired?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Carrying amount} = 64{,}000 - 2 \times 8{,}000 = \$48{,}000 \]
+\[ \text{Recoverable} = \max(40{,}000,\; 42{,}000) = \$42{,}000 \]
+\[ \textcolor{#ea580c}{\text{Impairment loss}} = 48{,}000 - 42{,}000 = \$6{,}000 \]<div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Impair</th><td></td><td></td><td><b>+6,000</b><small>Acc. dep.</small></td><td class="sepl"></td><td></td><td><b>(6,000)</b><small>RE</small></td><td class="sepl2"></td><td><b>6,000</b><small>Impairment loss</small></td><td><b>(6,000)</b></td></tr></tbody></table></div><div class="box nbox"><div class="boxt">Next</div>From Year 7: \(\dfrac{42{,}000}{12 - 6} = \$7{,}000\) per year.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 9.4</span> Selling the machine at end of Year 8</summary><div class="exbody"><div class="q">
+<p>Teng Corp sells the machine for $25,000 cash at the end of Year 8. Map the sale.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Carrying amount} = 42{,}000 - 2 \times 7{,}000 = \$28{,}000 \]
+\[ \text{Acc. dep.} = 36{,}000 + 16{,}000 + 6{,}000 + 14{,}000 = \$72{,}000 \;\;(= 100{,}000 - 28{,}000 ✓) \]
+\[ \text{Gain (loss)} = 25{,}000 - 28{,}000 = (\$3{,}000) \]<div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Sale</th><td><b>+25,000</b><small>CFI</small></td><td><b>(100,000)</b><small>Machine</small></td><td><b>(72,000)</b><small>Acc. dep.</small></td><td class="sepl"></td><td></td><td><b>(3,000)</b><small>RE</small></td><td class="sepl2"></td><td><b>3,000</b><small>Loss on sale</small></td><td><b>(3,000)</b></td></tr></tbody></table></div><div class="box nbox"><div class="boxt">Remember</div>Indirect method: add back the $3,000 loss in CFO, and show the $25,000 inflow in CFI.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 9.5</span> Goodwill from two acquisitions</summary><div class="exbody"><div class="q">
+<p>(a) Jonathan Inc buys Darius Bakery for $500k. Identifiable assets at fair value are $600k (including a $100k brand); liabilities assumed are $250k.<br>
+(b) Teng Corp buys a music studio for $300k cash, acquires $320k of identifiable assets, and assumes $100k of debt that it repays right after closing.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{(a)}\;\; 500 - (600 - 250) = 500 - 350 = \$150\text{k} \]
+\[ \text{(b)}\;\; 300 - (320 - 100) = 300 - 220 = \$80\text{k} \]<div class="box ans"><div class="boxt">✓ Answer</div>Goodwill = $150k and $80k. It is not amortized but is tested for impairment yearly.</div></div></details></div></details></div></details></div></details><details class="ch" id="ch10"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="10"><span></span></label><span class="chn">Ch 10</span><span class="cht">Intercorporate investments</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody">
+<div class="scroll"><table class="simple"><tr><th>Ownership (guide)</th><th>Influence</th><th>Method</th></tr>
+<tr><td>&lt; 20%</td><td>No significant influence</td><td><b class="A">FVTPL</b> (fair value through profit or loss)</td></tr>
+<tr><td>20% – 50%</td><td>Significant influence</td><td><b class="E">Equity method</b></td></tr>
+<tr><td>&gt; 50%</td><td>Control</td><td><b class="L">Consolidation</b></td></tr></table></div>
+<p class="small">The % is only a guide. Board seats, commercial ties and shared IP can give significant influence below 20%, and other factors can remove it above 20%.</p><div class="box fbox"><div class="boxt">FVTPL</div>
+\[ \textcolor{#16a34a}{\text{Unrealized gain (loss)}} = (\text{FV}_{\text{now}} - \text{FV}_{\text{last}}) \times \text{Shares} \]
+\[ \textcolor{#16a34a}{\text{Dividend income}} = \text{Dividends per share (or \% owned} \times \text{total dividends)} \]
+\[ \textcolor{#16a34a}{\text{Realized gain (loss)}} = \text{Proceeds} - \text{Carrying amount (last FV)} \]</div><div class="box fbox"><div class="boxt">Equity method</div>
+\[ \textcolor{#16a34a}{\text{Investment income}} = \%\text{ owned} \times \text{Investee's net income} \;\;(\text{investment} \uparrow) \]
+\[ \text{Dividends received} = \%\text{ owned} \times \text{Total dividends} \;\;(\text{investment} \downarrow,\ \text{no income}) \]
+\[ \text{Carrying}_{\text{end}} = \text{Cost} + \text{Share of NI} - \text{Share of dividends} \]</div><div class="box fbox"><div class="boxt">Over the whole holding period (both methods)</div>
+\[ \text{Total effect on earnings} = (\text{Proceeds} - \text{Cost}) + \text{Dividends received} \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody">
+<div class="scroll"><table class="simple"><tr><th></th><th class="hA">FVTPL</th><th class="hE">Equity method</th></tr>
+<tr><td>Market price changes</td><td>Revalue → unrealized gain/loss in NI</td><td><b>Ignored</b></td></tr>
+<tr><td>Investee earns profit</td><td>Nothing</td><td>Investment ↑, investment income</td></tr>
+<tr><td>Dividends received</td><td>Dividend income (CFO)</td><td>Investment ↓ (CFO), <b>no</b> income</td></tr>
+<tr><td>On sale</td><td>Proceeds − last fair value</td><td>Proceeds − carrying amount</td></tr></table></div>
+<ul>
+<li>Purchase and sale of investments are <b>CFI</b>. Dividends received are <b>CFO</b> (US GAAP).</li>
+<li><b>Indirect method</b>: remove non-cash items from NI. Add back losses and subtract gains (unrealized or on sale). Under the equity method, subtract investment income and add dividends received.</li>
+<li>The two methods can show very different earnings <b>timing</b>, but over the full holding period the total is the same.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>A drop in share price under the <b>equity method</b> doesn't hit earnings. A <b>loss</b> at the investee does.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 10.1</span> FVTPL: Darius Capital invests in Teng Corp</summary><div class="exbody"><div class="q"><p>Darius Capital buys <b>10 shares</b> of Teng Corp at <b>$50/share</b> (25% of Teng). During Year 1, Teng Corp earns <b>NI of $200</b> and pays <b>total dividends of $80</b>. At year-end the share price is <b>$60</b>. At the start of Year 2, Darius Capital sells all 10 shares at <b>$55</b>.</p><p>Assume <b>no significant influence</b> → FVTPL. Map everything.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Unrealized gain} = (60 - 50) \times 10 = 100 \qquad \text{Dividend} = 25\% \times 80 = 20 \]
+\[ \text{Realized} = 550 - 600 = (50) \]<div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Buy</th><td><b>(500)</b><small>CFI</small></td><td><b>+500</b><small>Investment</small></td><td></td><td class="sepl"></td><td></td><td></td><td class="sepl2"></td><td></td><td></td></tr><tr><th class="ref">Year-end FV</th><td></td><td><b>+100</b><small>Investment</small></td><td></td><td class="sepl"></td><td></td><td><b>+100</b><small>RE</small></td><td class="sepl2"><b>+100</b><small>Unrealized gain</small></td><td></td><td><b>+100</b></td></tr><tr><th class="ref">Dividend</th><td><b>+20</b><small>CFO</small></td><td></td><td></td><td class="sepl"></td><td></td><td><b>+20</b><small>RE</small></td><td class="sepl2"><b>+20</b><small>Dividend income</small></td><td></td><td><b>+20</b></td></tr><tr><th class="ref">Sell</th><td><b>+550</b><small>CFI</small></td><td><b>(600)</b><small>Investment</small></td><td></td><td class="sepl"></td><td></td><td><b>(50)</b><small>RE</small></td><td class="sepl2"></td><td><b>50</b><small>Realized loss</small></td><td><b>(50)</b></td></tr></tbody></table></div><div class="box ans"><div class="boxt">✓ Answer</div>Total NI effect = 100 + 20 − 50 = <b>$70</b></div></div></details></div></details><details class="ex"><summary><span class="exn">Example 10.2</span> Same deal, equity method</summary><div class="exbody"><div class="q"><p>Darius Capital buys <b>10 shares</b> of Teng Corp at <b>$50/share</b> (25% of Teng). During Year 1, Teng Corp earns <b>NI of $200</b> and pays <b>total dividends of $80</b>. At year-end the share price is <b>$60</b>. At the start of Year 2, Darius Capital sells all 10 shares at <b>$55</b>.</p><p>Now assume <b>significant influence</b> → equity method.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Investment income} = 25\% \times 200 = 50 \qquad \text{Carrying} = 500 + 50 - 20 = 530 \]
+\[ \text{Gain on sale} = 550 - 530 = 20 \qquad (\text{the \$60 share price is ignored}) \]<div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Buy</th><td><b>(500)</b><small>CFI</small></td><td><b>+500</b><small>Investment</small></td><td></td><td class="sepl"></td><td></td><td></td><td class="sepl2"></td><td></td><td></td></tr><tr><th class="ref">Share of NI</th><td></td><td><b>+50</b><small>Investment</small></td><td></td><td class="sepl"></td><td></td><td><b>+50</b><small>RE</small></td><td class="sepl2"><b>+50</b><small>Investment income</small></td><td></td><td><b>+50</b></td></tr><tr><th class="ref">Dividend</th><td><b>+20</b><small>CFO</small></td><td><b>(20)</b><small>Investment</small></td><td></td><td class="sepl"></td><td></td><td></td><td class="sepl2"></td><td></td><td></td></tr><tr><th class="ref">Sell</th><td><b>+550</b><small>CFI</small></td><td><b>(530)</b><small>Investment</small></td><td></td><td class="sepl"></td><td></td><td><b>+20</b><small>RE</small></td><td class="sepl2"><b>+20</b><small>Gain on sale</small></td><td></td><td><b>+20</b></td></tr></tbody></table></div><div class="box ans"><div class="boxt">✓ Answer</div>Total NI effect = 50 + 20 = <b>$70</b>. Same total as FVTPL, different timing.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 10.3</span> Why isn't the total just the price change?</summary><div class="exbody"><div class="q">
+<p>Bought at $50, sold at $55: that's only a $50 gain on 10 shares. Why is the total earnings effect $70?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \underbrace{(55 - 50) \times 10}_{\text{capital gain} = 50} + \underbrace{20}_{\text{dividends}} = \$70 \]<div class="box ans"><div class="boxt">✓ Answer</div>Earnings also include the $20 of dividends received.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 10.4</span> FVTPL vs equity when the price doesn't move</summary><div class="exbody"><div class="q">
+<p>Darius Capital owns 10% of Teng Motors with significant influence. Teng Motors has a $2,000 loss this year and pays no dividends. The share price is unchanged. Earnings impact under each method?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{FVTPL: } \Delta\text{FV} = 0 \;\Rightarrow\; \$0 \]
+\[ \text{Equity: } 10\% \times (-2{,}000) = (\$200) \]<div class="box ans"><div class="boxt">✓ Answer</div>FVTPL: no impact. Equity method: a $200 loss. The choice of method matters a lot.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 10.5</span> The sale on the cash flow statement</summary><div class="exbody"><div class="q">
+<p>In 10.1 (FVTPL), how does the sale show up in an indirect-method cash flow statement?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="box ans"><div class="boxt">✓ Answer</div>CFI: +$550 proceeds. CFO: add back the $50 realized loss to NI, because it reduced NI without using cash.</div></div></details></div></details></div></details></div></details><details class="ch" id="ch11"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="11"><span></span></label><span class="chn">Ch 11</span><span class="cht">Debt &amp; equity</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Issuing shares</div>
+\[ \textcolor{#7c3aed}{\text{Common stock (at par)}} = \text{Par value} \times \text{Shares issued} \]
+\[ \textcolor{#7c3aed}{\text{Additional paid-in capital (APIC)}} = \text{Total proceeds} - \text{Par amount} \]</div><div class="box fbox"><div class="boxt">Earnings per share</div>
+\[ \text{Basic EPS} = \dfrac{\text{Net income} - \text{Preferred dividends}}{\text{Weighted-average common shares outstanding}} \]
+\[ \text{WASO} = \sum \text{Shares} \times \dfrac{\text{Months outstanding}}{12} \]
+\[ \text{Diluted EPS} \le \text{Basic EPS} \quad (\text{never better}) \]</div><div class="box fbox"><div class="boxt">Share repurchases</div>
+\[ \textcolor{#7c3aed}{\text{Treasury stock}} = \text{Shares repurchased} \times \text{Price paid} \quad (\text{contra-equity}) \]</div></div></details><details class="sub n" open><summary>Notes &amp; process</summary><div class="subbody">
+<ul>
+<li><b>APIC</b> is also called "contributed surplus" or "share premium". With <b>no-par</b> shares, the whole amount goes to common shares.</li>
+<li>Issuing shares: cash ↑ (<b>CFF</b>), contributed capital ↑. There's no effect on the income statement.</li>
+<li><b>Anti-dilution</b>: if counting options or convertibles would make EPS <i>better</i> (e.g. a smaller loss per share), they're excluded. With a net loss, <b>diluted EPS = basic EPS</b>. That doesn't mean there are no options.</li>
+<li><b>Buybacks</b>: cash ↓ (<b>CFF</b>), treasury stock reduces equity. Fewer shares → EPS ↑ when profitable, but a <b>bigger loss per share</b> when losing money.</li>
+<li><b>Dividends</b>: on <b>declaration</b>, RE ↓ and dividends payable ↑. On <b>payment</b>, cash ↓ (CFF) and payable ↓. Dividends are <b>never</b> an expense: no effect on NI or EPS.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>State your assumptions in EPS questions: no preferred dividends, and all income or loss attributable to common shareholders.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 11.1</span> Teng Corp IPO</summary><div class="exbody"><div class="q">
+<p>Teng Corp issues 1,000 shares at $20 each. Par value is $0.01 per share. Map it.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Proceeds} = 1{,}000 \times 20 = \$20{,}000 \qquad \text{Par} = 1{,}000 \times 0.01 = \$10 \qquad \text{APIC} = 20{,}000 - 10 = \$19{,}990 \]<div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">IPO</th><td><b>+20,000</b><small>CFF</small></td><td></td><td></td><td class="sepl"></td><td><b>+10 CS at par<br>+19,990 APIC</b></td><td></td><td class="sepl2"></td><td></td><td></td></tr></tbody></table></div></div></details></div></details><details class="ex"><summary><span class="exn">Example 11.2</span> Basic EPS at Jonathan Inc</summary><div class="exbody"><div class="q">
+<p>Jonathan Inc: NI $5,000, preferred dividends $1,000, weighted-average common shares 2,000.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Basic EPS} = \dfrac{5{,}000 - 1{,}000}{2{,}000} = \$2.00 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 11.3</span> Weighted-average shares</summary><div class="exbody"><div class="q">
+<p>Teng Corp has 1,000 shares on Jan 1, issues 600 more on Jul 1, and buys back 200 on Oct 1. Find WASO.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ 1{,}000 + 600 \times \dfrac{6}{12} - 200 \times \dfrac{3}{12} = 1{,}000 + 300 - 50 = 1{,}250 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 11.4</span> Basic = diluted with a loss?</summary><div class="exbody"><div class="q">
+<p>Teng Motors: net loss ($1,200), 400 weighted-average shares. Options could add 100 shares. Compute basic EPS and decide what diluted EPS is.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Basic} = \dfrac{-1{,}200}{400} = (\$3.00) \qquad \text{"Diluted"} = \dfrac{-1{,}200}{500} = (\$2.40) \]<div class="box ans"><div class="boxt">✓ Answer</div>($2.40) is <i>less bad</i> than ($3.00), so the options are <b>anti-dilutive</b> and excluded. Diluted EPS = basic EPS = ($3.00), even though options exist.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 11.5</span> Buyback: map it and see the EPS effect</summary><div class="exbody"><div class="q">
+<p>At the start of the year, Teng Corp buys back 100 of its 1,000 shares at $25. (a) Map it. (b) EPS if NI = $5,000? (c) EPS if NI = ($1,000)?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Buyback</th><td><b>(2,500)</b><small>CFF</small></td><td></td><td></td><td class="sepl"></td><td><b>(2,500)</b><small>Treasury stock</small></td><td></td><td class="sepl2"></td><td></td><td></td></tr></tbody></table></div>
+\[ \text{(b)}\;\; \dfrac{5{,}000}{1{,}000} = \$5.00 \;\longrightarrow\; \dfrac{5{,}000}{900} = \$5.56 \;\;(\text{EPS} \uparrow) \]
+\[ \text{(c)}\;\; \dfrac{-1{,}000}{1{,}000} = (\$1.00) \;\longrightarrow\; \dfrac{-1{,}000}{900} = (\$1.11) \;\;(\text{bigger loss per share}) \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 11.6</span> Declaring and paying a dividend</summary><div class="exbody"><div class="q">
+<p>Jonathan Inc declares a $500 dividend and pays it a month later.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="scroll"><table class="tpl"><thead><tr><th></th><th class="hA">Cash</th><th class="hA">Noncash<br>assets</th><th class="hA">− Contra<br>assets</th><th class="hL sepl">Liabilities</th><th class="hE">Contributed<br>capital</th><th class="hE">Earned<br>capital (RE)</th><th class="hR sepl2">Revenues</th><th class="hX">Expenses</th><th class="hN">Net<br>income</th></tr></thead><tbody><tr><th class="ref">Declare</th><td></td><td></td><td></td><td class="sepl"><b>+500</b><small>Dividends payable</small></td><td></td><td><b>(500)</b><small>RE</small></td><td class="sepl2"></td><td></td><td></td></tr><tr><th class="ref">Pay</th><td><b>(500)</b><small>CFF</small></td><td></td><td></td><td class="sepl"><b>(500)</b><small>Dividends payable</small></td><td></td><td></td><td class="sepl2"></td><td></td><td></td></tr></tbody></table></div><div class="box ans"><div class="boxt">✓ Answer</div>Nothing on the income statement, and no effect on NI or EPS.</div></div></details></div></details></div></details></div></details>
+
+  <footer>© 2026 Darius Jonathan Teng · All examples use made-up companies and numbers.</footer>
+</main>
+<script>
+const KEY='rsm219-exam-checklist';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const boxes=[...document.querySelectorAll('.done input')];
+function update(){let n=0;boxes.forEach(b=>{b.closest('.ch').classList.toggle('isdone',b.checked);if(b.checked)n++});
+document.getElementById('progtxt').textContent=n+' / '+boxes.length+' chapters done';
+document.getElementById('progbar').style.width=(100*n/boxes.length)+'%';}
+boxes.forEach(b=>{b.checked=!!saved[b.dataset.ch];
+b.closest('label').addEventListener('click',e=>e.stopPropagation());
+b.addEventListener('change',()=>{saved[b.dataset.ch]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}update();});});
+update();
+function setAll(sel,open){document.querySelectorAll(sel).forEach(d=>d.open=open)}
+document.getElementById('openall').onclick=()=>{setAll('.ch',true);setAll('.sub',true);setAll('.ex',true)};
+document.getElementById('closeall').onclick=()=>{setAll('details',false)};
+document.getElementById('showsol').onclick=()=>{setAll('.ch',true);setAll('.sub',true);setAll('.ex',true);setAll('.sol',true)};
+</script>
+</body>
+</html>
