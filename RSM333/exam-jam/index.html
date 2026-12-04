@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSM333 Exam Jam · Darius Teng</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+<style>
+:root{--bg:#fafaf7;--text:#1f2328;--muted:#5b6470;--card:#fff;--border:#e5e7eb;
+--cy:#0891b2;--mg:#c026d3;--pu:#7c3aed;--gr:#16a34a;--or:#ea580c;--lime:#65a30d;--accent:#1e3a8a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+main{max-width:900px;margin:0 auto;padding:48px 20px 80px}
+a{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:.9rem}
+h1{font-size:2.2rem;margin:12px 0 2px}
+.sub-t{color:var(--muted);margin:0 0 20px}
+h4{margin:18px 0 6px;font-size:1rem}
+.small{font-size:.85rem;color:var(--muted)}
+/* colour classes */
+.A{color:var(--cy)}.L{color:var(--mg)}.E{color:var(--pu)}.R{color:var(--gr)}.X{color:var(--or)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.legend span{padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:600;border:1.5px solid currentColor;background:#fff}
+.legend .ans-chip{color:#3f6212;background:#ecfccb;border-color:var(--lime)}
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:16px}
+.toolbar button{font:inherit;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.toolbar button:hover{border-color:var(--pu);color:var(--pu)}
+.prog{flex:1;min-width:180px;display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.bar{flex:1;height:10px;background:#eee;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pu),var(--mg));transition:width .3s}
+/* chapters */
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.ch{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.ch>summary{display:flex;align-items:center;gap:12px;padding:14px 18px;font-weight:700;font-size:1.05rem}
+.ch>summary::after{content:"▸";margin-left:auto;color:var(--muted);transition:transform .2s}
+.ch[open]>summary::after{transform:rotate(90deg)}
+.ch[open]>summary{border-bottom:1px solid var(--border);background:linear-gradient(90deg,#f5f3ff,#fff)}
+.chn{min-width:46px;text-align:center;font-size:.78rem;font-weight:800;color:#fff;background:var(--pu);padding:3px 8px;border-radius:6px;letter-spacing:.03em}
+.ch.isdone .chn{background:var(--gr)}
+.ch.isdone .cht{color:var(--muted);text-decoration:line-through}
+.done{display:flex;align-items:center}
+.done input{display:none}
+.done span{width:22px;height:22px;border:2px solid #cbd5e1;border-radius:6px;display:inline-block;position:relative;background:#fff}
+.done input:checked+span{background:var(--gr);border-color:var(--gr)}
+.done input:checked+span::after{content:"✓";color:#fff;position:absolute;left:4px;top:-2px;font-size:15px}
+.chbody{padding:8px 18px 18px}
+.sub{border-left:4px solid var(--border);margin:12px 0;padding-left:14px}
+.sub>summary{font-weight:700;font-size:.95rem;padding:4px 0;text-transform:uppercase;letter-spacing:.06em}
+.sub>summary::before{content:"▸ ";display:inline-block;transition:transform .2s}
+.sub[open]>summary::before{transform:rotate(90deg)}
+.sub.k{border-color:var(--pu)}.sub.k>summary{color:var(--pu)}
+.sub.n{border-color:var(--cy)}.sub.n>summary{color:var(--cy)}
+.sub.e{border-color:var(--mg)}.sub.e>summary{color:var(--mg)}
+/* examples */
+.ex{border:1px solid var(--border);border-radius:10px;margin:10px 0;background:#fff}
+.ex>summary{padding:10px 14px;font-weight:600}
+.ex>summary::before{content:"▸ ";color:var(--mg)}
+.ex[open]>summary::before{content:"▾ "}
+.ex[open]>summary{border-bottom:1px dashed var(--border)}
+.exn{font-size:.75rem;font-weight:800;color:var(--mg);background:#fdf4ff;border:1px solid #f5d0fe;padding:2px 7px;border-radius:6px;margin-right:6px}
+.exbody{padding:6px 14px 12px}
+.sol{margin-top:8px}
+.sol>summary{display:inline-block;font-size:.85rem;font-weight:700;color:#fff;background:var(--lime);padding:5px 12px;border-radius:8px}
+.sol[open]>summary{background:#4d7c0f}
+.solbody{margin-top:8px}
+/* boxes */
+.box{border-radius:10px;padding:10px 14px;margin:10px 0;border-left:5px solid}
+.boxt{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.fbox{background:#f5f3ff;border-color:var(--pu)}.fbox .boxt{color:var(--pu)}
+.nbox{background:#ecfeff;border-color:var(--cy)}.nbox .boxt{color:#0e7490}
+.tip{background:#fff7ed;border-color:var(--or)}.tip .boxt{color:var(--or)}
+.ans{background:#ecfccb;border-color:var(--lime)}.ans .boxt{color:#3f6212}
+.box ol,.box ul{margin:4px 0;padding-left:20px}
+/* tables */
+.scroll{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:.88rem;width:100%}
+.simple th,.simple td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.simple th{background:#f8fafc}
+th.hA{color:var(--cy)}th.hL{color:var(--mg)}th.hE{color:var(--pu)}th.hR{color:var(--gr)}th.hX{color:var(--or)}th.hN{color:var(--text)}
+.tpl{min-width:760px;font-size:.8rem}
+.tpl th,.tpl td{border:1px solid var(--border);padding:5px 6px;text-align:center;vertical-align:top}
+.tpl thead th{background:#f8fafc;font-size:.72rem;line-height:1.2}
+.tpl th.ref{background:#f8fafc;font-weight:700;white-space:nowrap}
+.tpl td b{display:block;white-space:nowrap}
+.tpl td small{display:block;color:var(--muted);font-size:.7rem;line-height:1.2}
+.tpl .sepl{border-left:3px double #94a3b8}
+.tpl .sepl2{border-left:3px solid #94a3b8}
+.je{max-width:560px}
+.je th,.je td{border-bottom:1px solid var(--border);padding:5px 10px;text-align:left}
+.je th{background:#f8fafc}
+.je .dr,.je .cr{text-align:right;width:90px;font-variant-numeric:tabular-nums}
+.je .crline{padding-left:34px}
+.jenote{color:var(--muted);font-size:.82rem}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.5em 0}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+@media print{.toolbar{display:none}details{display:block}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← RSM333</a> &nbsp;·&nbsp; <a class="back" href="../../">Home</a>
+  <h1>Exam Jam</h1>
+  <p class="sub-t">RSM333 Corporate Finance · Lectures 1–11 · key equations, concepts &amp; practice examples</p>
+
+  <div class="legend">
+    <span class="A">Firm / assets</span><span class="L">Debt</span><span class="E">Equity</span>
+    <span class="R">Inflows / value</span><span class="X">Outflows / costs</span>
+    <span class="ans-chip">Answers</span>
+  </div>
+  <p class="small">Open a topic, work through the examples (try them before pressing <b>Show solution</b>), and tick the box when you're done. Your ticks are saved in this browser.</p>
+
+  <div class="toolbar">
+    <button id="openall">Expand all</button>
+    <button id="closeall">Collapse all</button>
+    <button id="showsol">Show all solutions</button>
+    <div class="prog"><div class="bar"><i id="progbar"></i></div><span id="progtxt"></span></div>
+  </div>
+
+<details class="ch" id="tvm"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="tvm"><span></span></label><span class="chn">TVM</span><span class="cht">Time value of money toolkit</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Lump sums</div>
+\[ FV = PV \times (1 + r)^t \qquad PV = \dfrac{FV}{(1 + r)^t} \]</div><div class="box fbox"><div class="boxt">Compounding</div>
+\[ \text{EAR} = \left(1 + \dfrac{\text{APR}}{m}\right)^{m} - 1 \qquad \text{EAR}_{\text{continuous}} = e^{r} - 1 \]</div><div class="box fbox"><div class="boxt">Annuities & perpetuities</div>
+\[ PV_{\text{annuity}} = \dfrac{C}{r}\left[1 - \dfrac{1}{(1 + r)^{N}}\right] \qquad PV_{\text{perpetuity}} = \dfrac{C}{r} \]
+\[ PV_{\text{growing annuity}} = \dfrac{C_1}{r - g}\left[1 - \left(\dfrac{1 + g}{1 + r}\right)^{N}\right] \qquad PV_{\text{growing perpetuity}} = \dfrac{C_1}{r - g} \]</div><div class="box fbox"><div class="boxt">Real vs nominal (Fisher)</div>
+\[ 1 + r_{\text{nominal}} = (1 + r_{\text{real}})(1 + \text{inflation}) \;\Rightarrow\; r_{\text{real}} = \dfrac{1 + r_{\text{nominal}}}{1 + \text{inflation}} - 1 \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody">
+<ul>
+<li>An annuity or perpetuity formula gives the value <b>one period before the first cash flow</b>. For a delayed stream, discount that value back to today as a lump sum.</li>
+<li>Count payments carefully: payments from year 3 to year 25 are <b>23</b> payments.</li>
+<li>Higher APR doesn't always mean a higher EAR. Compounding frequency matters.</li>
+<li>Match nominal cash flows with nominal rates, and real with real.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>A growing perpetuity needs \(r > g\). If \(g \ge r\), the formula breaks.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 0.1</span> Lump sums for Darius</summary><div class="exbody"><div class="q"><p>(a) Darius invests $1,000 at 6% for 5 years. FV? (b) What is $5,000 received in 4 years worth today at 8%?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{(a)}\;\; 1{,}000 \times 1.06^{5} = \$1{,}338.23 \qquad \text{(b)}\;\; \dfrac{5{,}000}{1.08^{4}} = \$3{,}675.15 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 0.2</span> Which loan is cheaper?</summary><div class="exbody"><div class="q"><p>Jonathan Bank charges 12% APR compounded monthly. Teng Bank charges 10% compounded continuously. Find each EAR.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \left(1 + \dfrac{0.12}{12}\right)^{12} - 1 = 12.68\% \qquad e^{0.10} - 1 = 10.52\% \]<div class="box ans"><div class="boxt">✓ Answer</div>Teng Bank is cheaper (10.52% < 12.68%).</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 0.3</span> Annuity</summary><div class="exbody"><div class="q"><p>Teng Corp will receive $2,000 at the end of each year for 5 years. r = 7%. PV?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ PV = \dfrac{2{,}000}{0.07}\left[1 - \dfrac{1}{1.07^{5}}\right] = \$8{,}200.39 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 0.4</span> Delayed growing perpetuity</summary><div class="exbody"><div class="q"><p>Darius Capital receives $100 in <b>year 3</b>, growing 3% per year forever. r = 10%. PV today?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ PV_{2} = \dfrac{100}{0.10 - 0.03} = 1{,}428.57 \;\;(\text{value at } t = 2,\ \text{one period before } t = 3) \]
+\[ PV_{0} = \dfrac{1{,}428.57}{1.10^{2}} = \$1{,}180.64 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 0.5</span> Growing annuity</summary><div class="exbody"><div class="q"><p>Jonathan Inc earns $1,000 next year, growing 4% per year for 5 years. r = 9%.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ PV = \dfrac{1{,}000}{0.09 - 0.04}\left[1 - \left(\dfrac{1.04}{1.09}\right)^{5}\right] = \$4{,}185.18 \]</div></details></div></details></div></details></div></details><details class="ch" id="l1"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="l1"><span></span></label><span class="chn">L1</span><span class="cht">Governance &amp; capital budgeting methods</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">NPV & IRR</div>
+\[ \text{NPV} = CF_0 + \dfrac{CF_1}{1 + r} + \dfrac{CF_2}{(1 + r)^2} + \cdots + \dfrac{CF_N}{(1 + r)^N} \]
+\[ 0 = CF_0 + \sum_{t=1}^{N} \dfrac{CF_t}{(1 + \text{IRR})^t} \]</div><div class="box fbox"><div class="boxt">MIRR, PI & AAR</div>
+\[ \text{MIRR} = \left(\dfrac{FV \text{ of inflows at reinvestment rate}}{PV \text{ of outflows}}\right)^{1/N} - 1 \]
+\[ \text{PI} = \dfrac{PV \text{ of cash inflows}}{PV \text{ of cash outflows}} \qquad \text{AAR} = \dfrac{\text{Average net income}}{\text{Average book value of investment}} \]</div><div class="box fbox"><div class="boxt">Payback</div>
+\[ \text{Payback} = \text{years before full recovery} + \dfrac{\text{Unrecovered cost at start of year}}{\text{Cash flow during the year}} \]
+<p class="small">Discounted payback: same idea using the PV of each cash flow.</p></div><div class="box fbox"><div class="boxt">Cash is king</div>
+\[ \text{FCF} = \text{NI} + \text{Depreciation} - \Delta\text{NWC} - \text{CAPEX} \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody"><div class="scroll"><table class="simple"><tr><th>Method</th><th>Measures</th><th>Accept if</th><th>Main weakness</th></tr><tr><td>Payback</td><td>Time to recover cost</td><td>&lt; cutoff</td><td>Ignores TVM and cash flows after cutoff</td></tr><tr><td>Discounted payback</td><td>Time, with TVM</td><td>&lt; cutoff</td><td>Still ignores later cash flows</td></tr><tr><td><b>NPV</b></td><td>Value created ($)</td><td><b>&gt; 0</b></td><td>Needs a discount rate ("gold standard")</td></tr><tr><td>IRR</td><td>Rate of return</td><td>&gt; required r</td><td>Assumes reinvestment at IRR; multiple IRRs; scale</td></tr><tr><td>MIRR</td><td>Rate, realistic reinvestment</td><td>&gt; required r</td><td>Needs a reinvestment rate</td></tr><tr><td>PI</td><td>Value per $ invested</td><td>&gt; 1</td><td>Ignores scale</td></tr><tr><td>AAR</td><td>Accounting return</td><td>&gt; target</td><td>Uses income not cash; ignores TVM</td></tr></table></div>
+<ul>
+<li><b>Independent</b> projects: take every NPV &gt; 0. <b>Mutually exclusive</b>: take the highest NPV. NPV and IRR can disagree past the <b>crossover rate</b>, and NPV wins.</li>
+<li><b>Capital rationing</b>: maximize total NPV within the budget. Ranking by PI is a good start, but projects are "lumpy", so check combinations.</li>
+<li><b>Agency problem</b>: managers (agents) vs shareholders (principals). Direct costs (perks) and indirect costs (monitoring). Fixes: pay in shares, an independent board, AGM votes, proxy fights.</li>
+<li><b>Business forms</b>: corporations win on limited liability, raising capital and easy transfer of ownership, but face double taxation. Sole proprietors and partnerships have unlimited liability and pass-through taxes.</li>
+<li><b>Working capital rule</b>: current asset ↑ ⇒ cash ↓. Current liability ↑ ⇒ cash ↑. Exclude cash itself from NWC.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>Shareholder view: maximize shareholder wealth (the course default). Stakeholder view: include employees, government, environment and externalities.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 1.1</span> Payback & discounted payback</summary><div class="exbody"><div class="q"><p>Teng Coffee Co. can buy a roaster for $10,000. Cash inflows: $5,000, $4,000, $4,000 in years 1–3. r = 10%; reinvestment rate 8%.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Payback} = 2 + \dfrac{10{,}000 - 9{,}000}{4{,}000} = 2.25 \text{ yrs} \]
+\[ PV\text{s} = 4{,}545.45,\; 3{,}305.79,\; 3{,}005.26 \;\Rightarrow\; \text{DPB} = 2 + \dfrac{10{,}000 - 7{,}851.24}{3{,}005.26} = 2.72 \text{ yrs} \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 1.2</span> NPV, IRR, MIRR, PI</summary><div class="exbody"><div class="q"><p>Teng Coffee Co. can buy a roaster for $10,000. Cash inflows: $5,000, $4,000, $4,000 in years 1–3. r = 10%; reinvestment rate 8%.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{NPV} = -10{,}000 + 4{,}545.45 + 3{,}305.79 + 3{,}005.26 = \$856.50 \]
+\[ \text{IRR: } 0 = -10{,}000 + \dfrac{5{,}000}{1 + \text{IRR}} + \dfrac{4{,}000}{(1 + \text{IRR})^2} + \dfrac{4{,}000}{(1 + \text{IRR})^3} \;\Rightarrow\; \text{IRR} \approx 15.02\% \]
+\[ \text{MIRR} = \left(\dfrac{5{,}000 \times 1.08^2 + 4{,}000 \times 1.08 + 4{,}000}{10{,}000}\right)^{1/3} - 1 = \left(\dfrac{14{,}152}{10{,}000}\right)^{1/3} - 1 = 12.27\% \]
+\[ \text{PI} = \dfrac{10{,}856.50}{10{,}000} = 1.086 \]<div class="box ans"><div class="boxt">✓ Answer</div>All four say accept: NPV &gt; 0, IRR and MIRR &gt; 10%, PI &gt; 1. MIRR &lt; IRR because 8% reinvestment is more realistic than reinvesting at 15%.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 1.3</span> Average accounting return</summary><div class="exbody"><div class="q"><p>Jonathan Inc invests $12,000 (straight-line over 3 years, no salvage). Net income: $2,000, $3,000, $4,000.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{AAR} = \dfrac{(2{,}000 + 3{,}000 + 4{,}000)/3}{(12{,}000 + 0)/2} = \dfrac{3{,}000}{6{,}000} = 50\% \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 1.4</span> Capital rationing</summary><div class="exbody"><div class="q"><p>Darius Holdings has a $100 budget. Independent, all-or-nothing projects:</p><div class="scroll"><table class="simple"><tr><th>Project</th><th>Cost</th><th>NPV</th><th>PI</th></tr><tr><td>A</td><td>60</td><td>30</td><td>1.50</td></tr><tr><td>B</td><td>50</td><td>20</td><td>1.40</td></tr><tr><td>C</td><td>40</td><td>18</td><td>1.45</td></tr><tr><td>D</td><td>10</td><td>2</td><td>1.20</td></tr></table></div><p>Which projects maximize NPV?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+<p>Combinations that fit $100: A + C (NPV 48) · B + C + D (40) · A + D (32) · B + C (38).</p><div class="box ans"><div class="boxt">✓ Answer</div>Take A + C: total NPV = 48, using the whole budget.</div></div></details></div></details></div></details></div></details><details class="ch" id="l2"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="l2"><span></span></label><span class="chn">L2</span><span class="cht">Cash flow estimation &amp; capital budgeting decisions</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">The 4-step recipe</div>
+\[ \text{NPV} = -PV_{\text{initial}} + PV_{\text{OCF}} + PV_{\text{CCA TS}} + PV_{\text{ending}} \]</div><div class="box fbox"><div class="boxt">Steps 1, 2 & 4</div>
+\[ PV_{\text{initial}} = \textcolor{#ea580c}{\text{CAPEX}_0 + \Delta\text{NWC}_0 + \text{Opportunity cost}_0} \]
+\[ PV_{\text{OCF}} = CF \times (1 - T) \times \dfrac{1}{r}\left[1 - \dfrac{1}{(1 + r)^N}\right] \qquad \text{(growing: use the growing annuity)} \]
+\[ PV_{\text{ending}} = \dfrac{\textcolor{#16a34a}{SV_N + \Delta\text{NWC}_N}}{(1 + r)^N} \]</div><div class="box fbox"><div class="boxt">Step 3: CCA tax shield</div>
+\[ PV_{\text{CCA TS}} = \dfrac{\text{UCC}_0 \times T \times d}{r + d} \times \dfrac{1 + 0.75\,r}{1 + r} \;-\; \dfrac{SV_N \times T \times d}{r + d} \times \dfrac{1}{(1 + r)^N} \]
+<p class="small">Open pool, declining balance. The course uses <b>75%</b> of first-year CCA (1 + 0.75r). The classic half-year rule uses (1 + 0.5r).</p></div><div class="box fbox"><div class="boxt">Unequal lives</div>
+\[ \text{EAC} = \dfrac{PV \text{ of costs}}{\dfrac{1}{r}\left[1 - \dfrac{1}{(1 + r)^N}\right]} \qquad \text{EANPV} = \dfrac{\text{NPV}}{\text{Annuity factor}} \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody">
+<ul>
+<li><b>Include</b>: incremental cash flows, NWC investment (recovered at the end), opportunity costs, side effects (erosion). <b>Exclude</b>: sunk costs and financing costs (interest is in the discount rate).</li>
+<li><b>CCA</b> is tax depreciation. What matters is the <b>tax saved</b> = CCA × T, not the actual wear on the asset.</li>
+<li><b>Open pool</b>: selling the asset reduces UCC (subtract the lost tax shield on the salvage value). <b>Closed pool</b> would mean recapture or terminal loss. The course assumes <b>open</b>.</li>
+<li><b>Straight-line</b> alternative: tax shield = T × (Cost − SV)/N each year, valued as an annuity.</li>
+<li><b>Unequal lives</b>: compare by chain replication (common horizon) or <b>EAC / EANPV</b> (per-year value).</li>
+<li><b>Replacement</b>: use the <b>change</b> (Δ) in every input: ΔCAPEX = new cost − sale of old asset now, ΔCF, ΔSV.</li>
+<li><b>Inflation</b>: if revenues and costs grow at different rates, value each with its own growing annuity.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>Signs! The initial cost is an outflow. NWC goes <b>out</b> at the start and comes <b>back</b> at the end.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 2.1</span> Full NPV: Darius Bakery buys an oven</summary><div class="exbody"><div class="q">
+<p>Oven $50,000; NWC +$5,000 now (fully recovered); 5-year life; pre-tax cash flow $15,000/yr; salvage $10,000 in year 5. CCA rate 20%, T = 25%, r = 10%, open pool, 75% first-year rule.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Step 1: } PV_{\text{initial}} = 50{,}000 + 5{,}000 = \$55{,}000 \]
+\[ \text{Step 2: } 15{,}000 \times 0.75 \times 3.7908 = \$42{,}646.35 \]
+\[ \text{Step 3: } \dfrac{50{,}000 \times 0.25 \times 0.20}{0.30} \times \dfrac{1.075}{1.10} - \dfrac{10{,}000 \times 0.25 \times 0.20}{0.30} \times \dfrac{1}{1.10^5} = 8{,}143.94 - 1{,}034.87 = \$7{,}109.07 \]
+\[ \text{Step 4: } \dfrac{10{,}000 + 5{,}000}{1.10^5} = \$9{,}313.82 \]
+\[ \text{NPV} = -55{,}000 + 42{,}646.35 + 7{,}109.07 + 9{,}313.82 = \$4{,}069.24 \]<div class="box ans"><div class="boxt">✓ Answer</div>NPV ≈ $4,069 &gt; 0: buy the oven.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 2.2</span> Unequal lives: EAC</summary><div class="exbody"><div class="q"><p>Teng Corp needs a machine. X costs $4,000 plus $500/yr for 3 years. Y costs $6,000 plus $400/yr for 5 years. r = 10%. Which is cheaper?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ PV_X = 4{,}000 + 500 \times 2.4869 = 5{,}243.43 \;\Rightarrow\; \text{EAC}_X = \dfrac{5{,}243.43}{2.4869} = \$2{,}108.46 \]
+\[ PV_Y = 6{,}000 + 400 \times 3.7908 = 7{,}516.31 \;\Rightarrow\; \text{EAC}_Y = \dfrac{7{,}516.31}{3.7908} = \$1{,}982.78 \]<div class="box ans"><div class="boxt">✓ Answer</div>Choose Y: lower cost per year, even though its total PV of costs is higher.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 2.3</span> Replacement decision</summary><div class="exbody"><div class="q">
+<p>Jonathan Inc replaces an old machine (sells for $2,000 now, worth $0 in 4 years) with a new one costing $8,000 (worth $1,000 in 4 years). Pre-tax cash flow rises by $2,500/yr for 4 years. T = 30%, d = 20%, r = 10%, open pool.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \Delta\text{CAPEX} = 8{,}000 - 2{,}000 = 6{,}000 \qquad \Delta PV_{\text{OCF}} = 2{,}500 \times 0.70 \times 3.1699 = 5{,}547.26 \]
+\[ \Delta PV_{\text{CCA TS}} = \dfrac{6{,}000 \times 0.3 \times 0.2}{0.3} \times \dfrac{1.075}{1.1} - \dfrac{1{,}000 \times 0.3 \times 0.2}{0.3} \times \dfrac{1}{1.1^4} = 1{,}036.12 \]
+\[ \Delta PV_{\text{ending}} = \dfrac{1{,}000 - 0}{1.1^4} = 683.01 \qquad \text{NPV} = -6{,}000 + 5{,}547.26 + 1{,}036.12 + 683.01 = \$1{,}266.40 \]<div class="box ans"><div class="boxt">✓ Answer</div>Replace: NPV ≈ $1,266 &gt; 0.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 2.4</span> Real discount rate</summary><div class="exbody"><div class="q"><p>Nominal rate 12%, inflation 4%. Real rate?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ r_{\text{real}} = \dfrac{1.12}{1.04} - 1 = 7.69\% \quad (\text{not just } 12\% - 4\% = 8\%) \]</div></details></div></details></div></details></div></details><details class="ch" id="l3"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="l3"><span></span></label><span class="chn">L3</span><span class="cht">Risk analysis &amp; real options</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Profit & break-even</div>
+\[ \pi = \big[(P - v) \times Q - FC - D\big](1 - T) \]
+\[ Q_{\text{accounting BE}} = \dfrac{FC + D}{P - v} \qquad Q_{\text{cash BE}} = \dfrac{FC}{P - v} \]</div><div class="box fbox"><div class="boxt">Financial (NPV) break-even</div>
+\[ \text{OCF} = \big[(P - v)\,Q - FC\big](1 - T) + T \times D \]
+\[ Q_{\text{financial BE}} = \dfrac{\text{EAC}_{\text{investment}} - T \times D + FC(1 - T)}{(P - v)(1 - T)} \]
+<p class="small">With CCA instead of straight-line, replace \(T \times D\) with the EAC of the PV CCA tax shield. Equivalent to the course's \(Q = \dfrac{\pi + FC(1 - T)}{(P - v)(1 - T)}\), where \(\pi\) is the break-even cash flow per period.</p></div><div class="box fbox"><div class="boxt">Sensitivity & real options</div>
+\[ \text{Sensitivity (\$)} = \dfrac{\Delta \text{NPV}}{\Delta \text{input}} \qquad \text{Sensitivity (\%)} = \dfrac{\%\Delta \text{NPV}}{\%\Delta \text{input}} \]
+\[ \text{Option value} = \text{NPV}_{\text{with option}} - \text{NPV}_{\text{without option}} \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody">
+<ul>
+<li><b>Contribution margin</b> per unit = P − v. Break-even means the contribution margin covers fixed costs (and depreciation, for accounting break-even).</li>
+<li>Accounting BE &lt; financial BE: covering accounting costs isn't enough. You also need the required return on the investment.</li>
+<li><b>Sensitivity</b>: change one input, see how NPV moves. <b>Scenario</b>: change several inputs together (best / base / worst).</li>
+<li><b>Decision trees</b>: work <b>backwards</b> and take expected values at chance nodes and the best choice at decision nodes.</li>
+<li><b>Real options</b> add value because you can react: <b>abandon</b> (cut losses, recover salvage), <b>expand</b> (scale up after success), <b>delay</b> (wait for better information or lower costs). Sunk costs are ignored when you decide later.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>An option can make a project with a negative static NPV worth doing, e.g. a small test store that unlocks a big expansion.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 3.1</span> Accounting break-even: Teng Bikes</summary><div class="exbody"><div class="q"><p>Price $500, variable cost $300, fixed costs $40,000, depreciation $10,000.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ Q = \dfrac{40{,}000 + 10{,}000}{500 - 300} = 250 \text{ bikes} \qquad \text{Cash BE} = \dfrac{40{,}000}{200} = 200 \text{ bikes} \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 3.2</span> Financial break-even</summary><div class="exbody"><div class="q"><p>Teng Bikes invests $100,000 (5 years, straight-line, no salvage), T = 25%, r = 10%. Same P, v and FC as 3.1. Break-even units per year?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{EAC} = \dfrac{100{,}000}{3.7908} = 26{,}379.75 \qquad T \times D = 0.25 \times 20{,}000 = 5{,}000 \]
+\[ Q = \dfrac{26{,}379.75 - 5{,}000 + 40{,}000 \times 0.75}{200 \times 0.75} = \dfrac{51{,}379.75}{150} = 342.5 \approx 343 \text{ bikes} \]<div class="box ans"><div class="boxt">✓ Answer</div>343 bikes per year, well above the 250 accounting break-even.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 3.3</span> Sensitivity to quantity</summary><div class="exbody"><div class="q"><p>Base case: 400 bikes/yr. What happens to NPV if sales rise to 440? (Same data as 3.2.)</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{OCF}_{400} = (200 \times 400 - 40{,}000)(0.75) + 5{,}000 = 35{,}000 \Rightarrow \text{NPV} = -100{,}000 + 35{,}000 \times 3.7908 = 32{,}677.54 \]
+\[ \text{OCF}_{440} = 41{,}000 \Rightarrow \text{NPV} = 55{,}422.26 \]
+\[ \dfrac{\Delta\text{NPV}}{\Delta Q} = \dfrac{22{,}744.72}{40} = \$568.62 \text{ per bike} \qquad \dfrac{\%\Delta\text{NPV}}{\%\Delta Q} = \dfrac{69.6\%}{10\%} = 6.96 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 3.4</span> Test market first?</summary><div class="exbody"><div class="q"><p>Jonathan Inc can launch now (50% chance of a $2,000,000 payoff, otherwise 0) or pay $100,000 for a test market that raises the success chance to 70%. Ignore discounting.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Launch now: } 0.5 \times 2{,}000{,}000 = 1{,}000{,}000 \qquad \text{Test: } -100{,}000 + 0.7 \times 2{,}000{,}000 = 1{,}200{,}000 \]<div class="box ans"><div class="boxt">✓ Answer</div>Run the test market (+$200,000 more expected value).</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 3.5</span> Option to abandon</summary><div class="exbody"><div class="q"><p>Teng Corp spends $1,000 today. In one year it learns demand: the PV of the remaining cash flows (at t = 1) is $1,600 (high) or $400 (low), 50/50. It can abandon at t = 1 and sell the equipment for $600. r = 10%.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{No option: } \dfrac{0.5(1{,}600) + 0.5(400)}{1.10} - 1{,}000 = -\$90.91 \]
+\[ \text{With option (abandon if low): } \dfrac{0.5(1{,}600) + 0.5(600)}{1.10} - 1{,}000 = \$0 \]
+\[ \text{Option value} = 0 - (-90.91) = \$90.91 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 3.6</span> Option to delay</summary><div class="exbody"><div class="q"><p>Darius Solar can start today or wait. If started at time t, the PV (at t) of inflows and the cost are below. r = 10%.</p><div class="scroll"><table class="simple"><tr><th>Start at</th><th>t = 0</th><th>t = 1</th><th>t = 2</th><th>t = 3</th></tr><tr><td>PV of inflows</td><td>9,000</td><td>8,800</td><td>8,500</td><td>8,000</td></tr><tr><td>Cost</td><td>10,000</td><td>9,000</td><td>8,000</td><td>7,500</td></tr></table></div></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{NPV}_0 = -1{,}000 \quad \text{NPV}_1 = \dfrac{-200}{1.1} = -181.82 \quad \text{NPV}_2 = \dfrac{500}{1.1^2} = 413.22 \quad \text{NPV}_3 = \dfrac{500}{1.1^3} = 375.66 \]<div class="box ans"><div class="boxt">✓ Answer</div>Wait 2 years (highest NPV today: $413.22).</div></div></details></div></details></div></details></div></details><details class="ch" id="l4"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="l4"><span></span></label><span class="chn">L4</span><span class="cht">Cost of capital</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">WACC</div>
+\[ \text{WACC} = \dfrac{E}{V}k_e + \dfrac{D}{V}(1 - T)k_d + \dfrac{P}{V}k_p \qquad V = E + D + P \;(\text{market values}) \]</div><div class="box fbox"><div class="boxt">Component costs</div>
+\[ \textcolor{#7c3aed}{k_e} = R_f + \beta\,(E[R_M] - R_f) \qquad \textcolor{#7c3aed}{k_e} = \dfrac{D_1}{P_0} + g \qquad g = b \times \text{ROE} = \left(1 - \dfrac{\text{Div}}{\text{NI}}\right)\text{ROE} \]
+\[ \textcolor{#7c3aed}{k_p} = \dfrac{D_p}{P_p} \qquad \textcolor{#c026d3}{k_d} = \text{YTM: } P = \dfrac{C}{y}\left[1 - \dfrac{1}{(1 + y)^N}\right] + \dfrac{FV}{(1 + y)^N} \]</div><div class="box fbox"><div class="boxt">Unlever / relever beta</div>
+\[ \beta_{A} = \dfrac{\beta_{E}}{1 + (1 - T)\dfrac{D}{E}} \qquad \beta_{E} = \beta_{A}\left[1 + (1 - T)\dfrac{D}{E}\right] \quad (\beta_D = 0) \]</div><div class="box fbox"><div class="boxt">Flotation costs & marginal cost of capital</div>
+\[ \text{MCC} = \dfrac{k}{1 - f(1 - T)} \qquad \text{Equity breakpoint} = \dfrac{\text{Retained earnings available}}{\text{Equity weight}} \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody">
+<ul>
+<li>Use <b>market</b> values for weights, and the <b>YTM</b> (not the coupon) for the cost of debt. Interest is tax-deductible, hence \((1 - T)k_d\).</li>
+<li><b>Required income statement</b>: work bottom-up. Required NI = \(k_e \times E\), then add taxes and interest, then SG&amp;A, then COGS, to get the revenue the firm must earn.</li>
+<li>Beta measures <b>market (systematic)</b> risk, estimated by regressing \(R_i - R_f\) on \(R_M - R_f\). Idiosyncratic risk can be diversified away.</li>
+<li><b>Use WACC only for average-risk projects.</b> Riskier projects need a higher rate (else you accept bad projects); safer ones a lower rate (else you reject good ones).</li>
+<li><b>Divisional / project rate</b>: comparable firm's βE → unlever → relever at the project's D/E → CAPM → project WACC.</li>
+<li><b>Flotation costs</b>: new capital costs more than retained earnings. Above the equity breakpoint, the cost of equity jumps to the MCC.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>DDM needs \(D_1\), next year's dividend: \(D_1 = D_0(1 + g)\).</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 4.1</span> Required income statement: Teng Corp</summary><div class="exbody"><div class="q"><p>Equity (market value) $2,000 with k<sub>e</sub> = 12%; debt $1,000 at 5%; T = 25%; SG&amp;A $300; COGS = 70% of revenue. What revenue is required?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{NI} = 12\% \times 2{,}000 = 240 \;\Rightarrow\; \text{EBT} = \dfrac{240}{0.75} = 320 \;\Rightarrow\; \text{EBIT} = 320 + 50 = 370 \]
+\[ \text{Gross profit} = 370 + 300 = 670 \;\Rightarrow\; \textcolor{#16a34a}{\text{Revenue}} = \dfrac{670}{1 - 0.70} = \$2{,}233.33 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 4.2</span> Cost of equity two ways</summary><div class="exbody"><div class="q"><p>(a) Jonathan Inc: R<sub>f</sub> = 3%, β = 1.2, MRP = 6%. (b) Teng Corp: D<sub>0</sub> = $2.00, g = 4%, P<sub>0</sub> = $40. (c) Teng Corp pays out 40% with ROE 15%. What is g?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{(a)}\;\; 3\% + 1.2 \times 6\% = 10.2\% \qquad \text{(b)}\;\; \dfrac{2.00 \times 1.04}{40} + 4\% = 9.2\% \qquad \text{(c)}\;\; 0.6 \times 15\% = 9\% \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 4.3</span> Cost of debt from a bond price</summary><div class="exbody"><div class="q"><p>Darius Corp bond: $1,000 face, 6% annual coupon, 5 years, price $950. T = 25%.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ 950 = \dfrac{60}{y}\left[1 - \dfrac{1}{(1 + y)^5}\right] + \dfrac{1{,}000}{(1 + y)^5} \;\Rightarrow\; y = 7.23\% \qquad \text{after-tax } k_d = 7.23\% \times 0.75 = 5.42\% \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 4.4</span> WACC</summary><div class="exbody"><div class="q"><p>Jonathan Inc: E = $600 (k<sub>e</sub> 11%), D = $300 (k<sub>d</sub> 6% pre-tax), P = $100 (k<sub>p</sub> 7%), T = 25%.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{WACC} = 0.6(11\%) + 0.3(1 - 0.25)(6\%) + 0.1(7\%) = 6.6\% + 1.35\% + 0.7\% = 8.65\% \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 4.5</span> Project discount rate from a comparable</summary><div class="exbody"><div class="q"><p>Teng Corp enters airlines. Comparable Jonathan Air: β<sub>E</sub> = 1.5, D/E = 1.0. Teng will finance the project at D/E = 0.5. T = 25%, R<sub>f</sub> = 3%, MRP = 6%.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \beta_A = \dfrac{1.5}{1 + 0.75 \times 1.0} = 0.857 \qquad \beta_E = 0.857 \times (1 + 0.75 \times 0.5) = 1.179 \qquad k_e = 3\% + 1.179 \times 6\% = 10.07\% \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 4.6</span> Flotation costs & breakpoint</summary><div class="exbody"><div class="q"><p>(a) Darius Corp's k<sub>e</sub> = 10%; new shares cost 6% (pre-tax) to issue; T = 25%. MCC of new equity? (b) It has $300 of retained earnings and a 60% equity weight. Where is the equity breakpoint?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{(a)}\;\; \dfrac{10\%}{1 - 0.06 \times 0.75} = \dfrac{10\%}{0.955} = 10.47\% \qquad \text{(b)}\;\; \dfrac{300}{0.60} = \$500 \]<div class="box ans"><div class="boxt">✓ Answer</div>Up to $500 of new investment uses k<sub>e</sub> = 10%. Beyond $500, equity costs 10.47%, so WACC steps up.</div></div></details></div></details></div></details></div></details><details class="ch" id="l5"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="l5"><span></span></label><span class="chn">L5</span><span class="cht">Capital structure I</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Leverage effect</div>
+\[ \text{ROI} = \dfrac{\text{EBIT}(1 - T)}{E + D} \qquad \text{ROE} = \dfrac{(\text{EBIT} - k_d D)(1 - T)}{E} \]
+\[ \text{ROE} = \text{ROI} + \dfrac{D}{E}\big[\text{ROI} - k_d(1 - T)\big] \]</div><div class="box fbox"><div class="boxt">EPS & indifference EBIT</div>
+\[ \text{EPS} = \dfrac{(\text{EBIT} - k_d D)(1 - T)}{\#\text{ shares}} \qquad \text{Indifference: } \dfrac{(\text{EBIT} - k_{d1}D_1)(1 - T)}{N_1} = \dfrac{(\text{EBIT} - k_{d2}D_2)(1 - T)}{N_2} \]</div><div class="box fbox"><div class="boxt">M&amp;M with no taxes</div>
+\[ \textbf{Prop I: } V_L = V_U \qquad \textbf{Prop II: } \textcolor{#7c3aed}{k_e^L} = k_e^U + \dfrac{D}{E}\left(k_e^U - \textcolor{#c026d3}{k_d}\right) \qquad \text{WACC} = k_e^U \;(\text{constant}) \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody">
+<ul>
+<li><b>Debt</b>: fixed contractual claim, tax-deductible interest, priority in bankruptcy, covenants. <b>Equity</b>: residual claim (like a call option on the firm), control rights, limited liability. <b>Preferred</b>: fixed dividend, no vote — debt-like return with equity-like risk.</li>
+<li>Leverage <b>magnifies</b> ROE and EPS: good when ROI &gt; after-tax k<sub>d</sub>, bad when it isn't. Above the indifference EBIT, the levered plan has the higher EPS.</li>
+<li><b>M&amp;M assumptions</b>: perfect markets, no taxes, no bankruptcy costs, symmetric information, cash flows unaffected by financing.</li>
+<li><b>Prop I</b> by arbitrage: owning 1% of the unlevered firm = owning 1% of the levered firm's equity <i>and</i> 1% of its debt.</li>
+<li><b>Prop II</b>: cheaper debt is exactly offset by riskier (more expensive) equity, so WACC is flat.</li>
+<li><b>Homemade leverage</b>: investors can borrow or lend personally to undo or copy the firm's capital structure, so the firm's choice doesn't matter (in M&amp;M's world).</li>
+</ul></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 5.1</span> Leverage and ROE at Darius Corp</summary><div class="exbody"><div class="q"><p>Assets $1,000, EBIT $150, T = 25%, k<sub>d</sub> = 6%. Compare all-equity with $500 debt / $500 equity.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{ROI} = \dfrac{150 \times 0.75}{1{,}000} = 11.25\% \;(= \text{ROE all-equity}) \]
+\[ \text{ROE}_{\text{levered}} = \dfrac{(150 - 30)(0.75)}{500} = 18\% = 11.25\% + 1 \times (11.25\% - 4.5\%) \;✓ \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 5.2</span> EPS indifference</summary><div class="exbody"><div class="q"><p>Teng Corp: Plan A has no debt and 1,000 shares. Plan B has $5,000 of debt at 8% and 500 shares. T = 30%. At what EBIT are the EPS equal?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \dfrac{\text{EBIT}(0.7)}{1{,}000} = \dfrac{(\text{EBIT} - 400)(0.7)}{500} \;\Rightarrow\; 500\,\text{EBIT} = 1{,}000\,\text{EBIT} - 400{,}000 \;\Rightarrow\; \text{EBIT} = \$800 \]<div class="box ans"><div class="boxt">✓ Answer</div>EPS = $0.56 under both at EBIT = $800. Above $800, Plan B (levered) gives the higher EPS.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 5.3</span> M&amp;M Prop II (no taxes)</summary><div class="exbody"><div class="q"><p>Jonathan Inc: perpetual EBIT $10,000, k<sub>e</sub><sup>U</sup> = 10%, no taxes. It borrows $40,000 at 5% and buys back shares.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ V_U = \dfrac{10{,}000}{0.10} = 100{,}000 = V_L \;\Rightarrow\; E = 60{,}000 \]
+\[ k_e^L = 10\% + \dfrac{40}{60}(10\% - 5\%) = 13.33\% \qquad \text{WACC} = 0.6(13.33\%) + 0.4(5\%) = 10\% \;✓ \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 5.4</span> Homemade leverage</summary><div class="exbody"><div class="q"><p>Levered Teng Corp (E = $100,000, D = $100,000 at 5%, EBIT $20,000). Darius buys 1% of its equity for $1,000. How can he get the same payoff from unlevered Jonathan Inc (E = $200,000, same EBIT)?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Teng equity: } 1\% \times (20{,}000 - 5{,}000) = \$150 \]
+\[ \text{Copy: borrow } \$1{,}000 \text{ at } 5\%,\ \text{buy } 1\% \text{ of Jonathan for } \$2{,}000 \;\Rightarrow\; 1\% \times 20{,}000 - 50 = \$150 \;✓ \]</div></details></div></details></div></details></div></details><details class="ch" id="l6"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="l6"><span></span></label><span class="chn">L6</span><span class="cht">Capital structure II</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">M&amp;M with corporate taxes</div>
+\[ V_U = \dfrac{\text{EBIT}(1 - T)}{k_e^U} \qquad V_L = V_U + \textcolor{#16a34a}{T \times D} \;\;(\text{perpetual debt: } PV_{\text{TS}} = \tfrac{T k_d D}{k_d} = TD) \]
+\[ \textcolor{#7c3aed}{k_e^L} = k_e^U + \dfrac{D}{E}\left(k_e^U - \textcolor{#c026d3}{k_d}\right)(1 - T) \qquad \text{WACC} = \dfrac{E}{V}k_e^L + \dfrac{D}{V}(1 - T)k_d \;(\text{falls with } D) \]</div><div class="box fbox"><div class="boxt">Trade-off theory</div>
+\[ V_L = V_U + PV(\text{tax shield}) - \textcolor{#ea580c}{PV(\text{financial distress costs})} \]</div><div class="box fbox"><div class="boxt">Miller (personal taxes)</div>
+\[ V_L = V_U + \left[1 - \dfrac{(1 - T_C)(1 - T_S)}{1 - T_D}\right] D \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody">
+<ul>
+<li>With taxes, debt adds value through the <b>interest tax shield</b>. The optimal amount of debt is where the marginal tax benefit = the marginal cost of distress (lowest WACC, highest firm value).</li>
+<li><b>Direct bankruptcy costs</b>: lawyers, fees, liquidation discounts. <b>Indirect (distress) costs</b>: lost customers and suppliers, fleeing employees, fire sales, and agency games (risk-shifting, underinvestment).</li>
+<li><b>Bankruptcy priority</b> (simplified): unpaid suppliers' goods → source deductions, wages, pensions → <b>secured</b> creditors → preferred claims (trustee, municipal taxes, landlords) → <b>unsecured</b> creditors → <b>shareholders</b> (usually get 0).</li>
+<li><b>Pecking order</b> (asymmetric information): <b>retained earnings → debt → new equity</b>. Issuing equity signals managers think the shares are overvalued.</li>
+<li>In practice (Graham survey), firms target debt ratios and care most about financial flexibility and credit ratings.</li>
+<li>Protecting lenders: <b>covenants</b> (negative: limit dividends or more debt; positive: require reporting or repayment), collateral, seniority.</li>
+</ul><div class="box tip"><div class="boxt">⚠ Watch out</div>Unlevering from a given WACC or k<sub>e</sub>: solve Prop II (with taxes) for \(k_e^U\), then relever at the new D/E.</div></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 6.1</span> M&amp;M with taxes: Jonathan Inc</summary><div class="exbody"><div class="q"><p>Perpetual EBIT $10,000, T = 25%, k<sub>e</sub><sup>U</sup> = 10%. Jonathan issues $40,000 of perpetual debt at 5%.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ V_U = \dfrac{10{,}000 \times 0.75}{0.10} = 75{,}000 \qquad V_L = 75{,}000 + 0.25 \times 40{,}000 = 85{,}000 \;\Rightarrow\; E = 45{,}000 \]
+\[ k_e^L = 10\% + \dfrac{40}{45}(10\% - 5\%)(0.75) = 13.33\% \]
+\[ \text{WACC} = \dfrac{45}{85}(13.33\%) + \dfrac{40}{85}(0.75)(5\%) = 8.82\% \qquad \text{Check: } \dfrac{7{,}500}{0.0882} = 85{,}000 \;✓ \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 6.2</span> Back out the unlevered cost of equity</summary><div class="exbody"><div class="q"><p>Teng Corp: k<sub>e</sub> = 16%, k<sub>d</sub> = 6%, D/E = 1, T = 25%. Find k<sub>e</sub><sup>U</sup>.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ 16\% = k_e^U + 1 \times (k_e^U - 6\%)(0.75) \;\Rightarrow\; 16\% + 4.5\% = 1.75\,k_e^U \;\Rightarrow\; k_e^U = 11.71\% \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 6.3</span> Miller: does debt still help?</summary><div class="exbody"><div class="q"><p>T<sub>C</sub> = 25%, T<sub>S</sub> (tax on stock income) = 20%, T<sub>D</sub> (tax on interest) = 40%. Darius Corp adds $1,000 of debt.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \left[1 - \dfrac{0.75 \times 0.80}{0.60}\right] \times 1{,}000 = (1 - 1) \times 1{,}000 = \$0 \]<div class="box ans"><div class="boxt">✓ Answer</div>No gain: high personal tax on interest cancels the corporate tax shield, so it is back to M&amp;M irrelevance.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 6.4</span> Pecking order</summary><div class="exbody"><div class="q"><p>Jonathan Inc needs $50M for a positive-NPV project. Rank its funding choices and explain.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody"><div class="box ans"><div class="boxt">✓ Answer</div>1) Retained earnings (no info problem, no flotation cost). 2) Debt (fixed claim, less sensitive to mispricing). 3) New equity, last, because the market reads an issue as "management thinks the stock is overvalued" and the price drops.</div></div></details></div></details></div></details></div></details><details class="ch" id="l8"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="l8"><span></span></label><span class="chn">L8</span><span class="cht">Dividend &amp; payout policy</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Ex-dividend price</div>
+\[ P_{\text{ex}} = P_{\text{cum}} - \text{Div} \qquad \text{Wealth} = P_{\text{ex}} + \text{Div} = P_{\text{cum}} \;(\text{M\&M}) \]</div><div class="box fbox"><div class="boxt">Stock dividends & splits</div>
+\[ \text{Stock dividend of } x\%: \; N_{\text{new}} = N(1 + x) \qquad P_{\text{new}} = \dfrac{P}{1 + x} \]
+\[ \text{Split } a{:}b: \; N_{\text{new}} = N \times \dfrac{a}{b} \qquad P_{\text{new}} = P \times \dfrac{b}{a} \]</div><div class="box fbox"><div class="boxt">Repurchases & firm value</div>
+\[ \text{Shares repurchased} = \dfrac{\text{Cash used}}{P} \qquad \text{EPS}_{\text{after}} = \dfrac{\text{NI}}{N - \text{shares repurchased}} \]
+\[ V_0 = \sum_{t=1}^{\infty} \dfrac{\text{CFO}_t - \text{CAPEX}_t}{(1 + k_e)^t} \quad (\text{value depends on FCF, not payout}) \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody">
+<ul>
+<li><b>Timeline</b>: declaration (board) → ex-dividend date (first trade day that settles <i>after</i> the record date; Canada is T+1) → record date → payment date. Buy before the ex-date to get the dividend.</li>
+<li>Dividends are <b>not</b> an obligation: missing one isn't a default. Missed preferred dividends must be paid before common dividends.</li>
+<li><b>Regular</b> vs <b>special</b> dividends: special ones are one-offs from excess cash or one-time gains.</li>
+<li><b>M&amp;M irrelevance</b>: firm value depends on investment (FCF), not payout. Investors make <b>homemade dividends</b> by selling shares (more cash) or reinvesting (less cash).</li>
+<li><b>Bird in the hand</b> argument (dividends are safer, so WACC is lower) fails under M&amp;M: risk comes from the business, not the payout.</li>
+<li><b>Repurchase</b> = payout through capital gains. Fewer shares → higher EPS, but the same P/E and wealth (M&amp;M).</li>
+<li><b>Real world</b>: taxes (clienteles), flotation costs, and signalling. Initiations average +4%, omissions about −10%, repurchases about +2%. Dividends are "sticky" (smoothed, rarely cut); repurchases are flexible (Brav et al.).</li>
+<li>Dividends also reduce <b>agency costs</b> (less free cash for empire building).</li>
+</ul></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 8.1</span> Ex-dividend day</summary><div class="exbody"><div class="q"><p>Jonathan Inc trades at $50 cum-dividend and pays a $2 dividend. Darius owns 100 shares.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ P_{\text{ex}} = 50 - 2 = \$48 \qquad \text{Wealth} = 100 \times 48 + 100 \times 2 = \$5{,}000 = 100 \times 50 \;✓ \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 8.2</span> Stock dividend & split</summary><div class="exbody"><div class="q"><p>(a) Teng Corp: 1,000 shares at $30 declares a 20% stock dividend. (b) Darius Tech at $90 does a 3-for-1 split.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{(a)}\;\; 1{,}200 \text{ shares}, \; \dfrac{30}{1.2} = \$25 \;(\text{value still } \$30{,}000) \qquad \text{(b)}\;\; \dfrac{90}{3} = \$30 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 8.3</span> Dividend vs repurchase</summary><div class="exbody"><div class="q"><p>Teng Corp: 1,000 shares at $21 (including $1,000 of excess cash). NI = $2,000. Compare a $1 per share dividend with a $1,000 buyback.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Dividend: } P = \$20,\; \text{EPS} = \dfrac{2{,}000}{1{,}000} = 2.00,\; \text{P/E} = 10,\; \text{wealth/share} = 20 + 1 = \$21 \]
+\[ \text{Buyback: } \dfrac{1{,}000}{21} = 47.62 \text{ shares} \;\Rightarrow\; P = \$21,\; \text{EPS} = \dfrac{2{,}000}{952.38} = 2.10,\; \text{P/E} = 10 \]<div class="box ans"><div class="boxt">✓ Answer</div>Same wealth ($21) and same P/E. The buyback lifts EPS but creates no value.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 8.4</span> Homemade dividend</summary><div class="exbody"><div class="q"><p>Darius holds 100 shares of Jonathan Inc at $52 cum-dividend; the dividend is $2. He wants $3 per share of cash.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Gets } \$200 \text{ dividend; ex-price } \$50; \text{ sells 2 shares} = \$100 \;\Rightarrow\; \$300 \text{ cash} \]
+\[ \text{Wealth} = 98 \times 50 + 300 = \$5{,}200 = 100 \times 52 \;✓ \]</div></details></div></details></div></details></div></details><details class="ch" id="l9"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="l9"><span></span></label><span class="chn">L9</span><span class="cht">Firm valuation</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Free cash flow</div>
+\[ \text{FCFF} = \text{EBIT}(1 - T) + \text{Depreciation} - \Delta\text{NWC} - \text{CAPEX} \quad (\text{discount at WACC}) \]
+<p class="small">FCFE (levered FCF) is the cash flow after payments to and from debtholders; discount it at k<sub>e</sub>.</p></div><div class="box fbox"><div class="boxt">2-stage DCF</div>
+\[ V_0 = \dfrac{FCF_1}{r - g_f}\left[1 - \left(\dfrac{1 + g_f}{1 + r}\right)^{N}\right] + \dfrac{FCF_{N+1}}{r - g_t} \times \dfrac{1}{(1 + r)^N} \]
+\[ FCF_N = FCF_1(1 + g_f)^{N-1} \qquad FCF_{N+1} = FCF_N(1 + g_t) \]</div><div class="box fbox"><div class="boxt">EV → equity & APV</div>
+\[ \textcolor{#7c3aed}{\text{Equity value}} = \textcolor{#0891b2}{\text{EV}} - \textcolor{#c026d3}{\text{Debt}} + \text{Excess cash} \qquad \text{Value per share} = \dfrac{\text{Equity value}}{\#\text{ shares}} \]
+\[ \text{APV} = V_U + PV(\text{interest tax shield}) \quad (V_U \text{ discounted at } k_e^U) \]</div><div class="box fbox"><div class="boxt">Multiples (comps)</div>
+\[ \text{Implied EV} = \text{Peer EV/EBITDA} \times \text{EBITDA} \qquad \text{Implied price} = \text{Peer P/E} \times \text{EPS} \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody">
+<ul>
+<li><b>Intrinsic</b> (DCF, APV, DDM, liquidation value) = what <i>you</i> think. <b>Relative</b> (comps, transactions) = what the <i>market</i> thinks.</li>
+<li>FCF reflects strategy: <b>negative</b> FCF often means heavy growth CAPEX (e.g. a young firm), <b>positive</b> FCF means a mature cash cow paying out.</li>
+<li>The <b>terminal value</b> is usually most of the valuation, but rests on distant, uncertain forecasts. Run sensitivity on r and g. Need \(g_t &lt; r\).</li>
+<li>Annuity and perpetuity values land <b>one period before</b> the first cash flow, so the TV at time N uses FCF<sub>N+1</sub>.</li>
+<li><b>DCF</b> puts the tax shield inside WACC; <b>APV</b> adds it explicitly (tax shields are often treated as low-risk).</li>
+<li><b>Match the multiple</b>: P/E → equity value; EV/EBITDA → enterprise value (then subtract debt and add cash). Good comps: same industry, size, growth, risk and capital structure.</li>
+<li><b>Transaction multiples</b> include a control premium and synergies, so they come out higher than trading comps.</li>
+<li>Liquidation value ≈ tangible book. It misses going-concern value (brand, people, growth).</li>
+</ul></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 9.1</span> FCFF</summary><div class="exbody"><div class="q"><p>Teng Corp: EBIT $1,000, T = 25%, depreciation $200, NWC rises by $50, CAPEX $300.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{FCF} = 1{,}000(0.75) + 200 - 50 - 300 = \$600 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 9.2</span> 2-stage DCF: Jonathan Inc</summary><div class="exbody"><div class="q"><p>FCF<sub>1</sub> = $100, growing 10% for years 1–3, then 3% forever. WACC = 9%. Debt $400, cash $50, 50 shares.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Stage 1: } \dfrac{100}{1.09} + \dfrac{110}{1.09^2} + \dfrac{121}{1.09^3} = \$277.76 \;(\text{same as the growing annuity formula}) \]
+\[ \text{TV}_3 = \dfrac{121 \times 1.03}{0.09 - 0.03} = 2{,}077.17 \;\Rightarrow\; PV = \dfrac{2{,}077.17}{1.09^3} = \$1{,}603.95 \]
+\[ \text{EV} = 277.76 + 1{,}603.95 = \$1{,}881.72 \qquad \text{Equity} = 1{,}881.72 - 400 + 50 = \$1{,}531.72 \qquad \dfrac{1{,}531.72}{50} = \$30.63 \]<div class="box nbox"><div class="boxt">Notice</div>The terminal value is 85% of EV. That's why sensitivity analysis on g and r matters.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 9.3</span> Comparables</summary><div class="exbody"><div class="q"><p>Darius Foods: EBITDA $50, EPS $2.50, debt $120, cash $20, 10 shares. Peer averages: EV/EBITDA = 8×, P/E = 14×.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{EV} = 8 \times 50 = 400 \;\Rightarrow\; \text{Equity} = 400 - 120 + 20 = 300 \;\Rightarrow\; \$30.00/\text{share} \]
+\[ \text{P/E: } 14 \times 2.50 = \$35.00/\text{share} \]<div class="box ans"><div class="boxt">✓ Answer</div>Implied range $30–$35. Different multiples give different answers; judge which peers and multiple fit best.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 9.4</span> APV & exit multiple</summary><div class="exbody"><div class="q"><p>(a) Teng Corp's unlevered value is $1,000; it carries $400 of permanent debt; T = 25%. (b) A DCF has a terminal value of $6,000 at year 5, when EBITDA is expected to be $500. What exit multiple does that imply?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{(a)}\;\; \text{APV} = 1{,}000 + 0.25 \times 400 = \$1{,}100 \qquad \text{(b)}\;\; \dfrac{6{,}000}{500} = 12\times \text{ EV/EBITDA} \]</div></details></div></details></div></details></div></details><details class="ch" id="l10"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="l10"><span></span></label><span class="chn">L10</span><span class="cht">Mergers &amp; acquisitions</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">Synergies & merged value</div>
+\[ \text{NPV}_{\text{synergies}} = PV(\text{extra cash flows}) - \text{Restructuring costs} \]
+\[ V_{\text{merged}} = V_{\text{acquirer}} + V_{\text{target}} + \textcolor{#16a34a}{\text{NPV}_{\text{synergies}}} - \textcolor{#ea580c}{\text{Cash paid}} \]</div><div class="box fbox"><div class="boxt">Cash vs stock</div>
+\[ \text{Cash deal: } \Delta W_{\text{target}} = \text{Premium} \qquad \Delta W_{\text{acquirer}} = \text{Synergies} - \text{Premium} \]
+\[ \text{Stock deal: } \text{New shares} = \dfrac{\text{Offer value}}{P_{\text{acquirer}}} \qquad P_{\text{merged}} = \dfrac{V_A + V_T + \text{Synergies}}{N_A + \text{New shares}} \]
+\[ \text{Exchange ratio} = \dfrac{\text{Acquirer shares given}}{\text{Target share}} \]</div><div class="box fbox"><div class="boxt">Implied probability of completion</div>
+\[ P_{\text{after announcement}} = p \times \text{Offer} + (1 - p) \times P_{\text{before}} \;\Rightarrow\; p = \dfrac{P_{\text{after}} - P_{\text{before}}}{\text{Offer} - P_{\text{before}}} \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody">
+<ul>
+<li><b>Strategic</b> buyers (same industry) chase operating synergies: scale, scope, less competition, complementary assets. <b>Financial</b> buyers (PE, conglomerates) look for financial and governance gains.</li>
+<li>The seller's minimum is the stand-alone value; the buyer's maximum is the stand-alone value + synergies. The premium splits the synergies.</li>
+<li><b>Cash</b>: the target gets a fixed premium and the acquirer bears all the synergy risk. <b>Stock</b>: target shareholders own part of the merged firm and <b>share</b> the synergy risk (and upside).</li>
+<li><b>EPS bootstrapping</b>: buying a lower-P/E target with stock raises EPS even with zero synergies. Accretive EPS ≠ value creation.</li>
+<li>Bad reasons for M&amp;A: diversification (shareholders can diversify themselves), empire building, accretive EPS.</li>
+<li><b>Thresholds</b>: 10% early warning, 20% takeover bid, 50.1% control, 66.7% amalgamation, 90% forced buyout. <b>Defences</b>: white knight, crown jewels / spin-off, poison pill, Pac-Man, MBO, staggered board, golden parachute.</li>
+<li>More than half of deals destroy value: synergies are easier to estimate than to realize (culture, integration).</li>
+</ul></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 10.1</span> NPV of synergies</summary><div class="exbody"><div class="q"><p>The merged firm saves $500 a year for 5 years (WACC 10%) after a one-time $800 restructuring cost.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ 500 \times 3.7908 - 800 = 1{,}895.39 - 800 = \$1{,}095.39 \]</div></details></div></details><details class="ex"><summary><span class="exn">Example 10.2</span> All-cash deal</summary><div class="exbody"><div class="q"><p>Teng Corp (1,000 shares at $50) bids for Darius Bakery (400 shares at $20). Synergies have NPV $4,000. Offer: $25 per share (25% premium). Neither firm has debt or cash.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{Cost} = 400 \times 25 = 10{,}000 \;(\text{funded with debt}) \qquad V_{\text{equity}} = 50{,}000 + 8{,}000 + 4{,}000 - 10{,}000 = 52{,}000 \]
+\[ P = \dfrac{52{,}000}{1{,}000} = \$52 \qquad \Delta W_T = 400 \times 5 = \$2{,}000 \qquad \Delta W_A = 1{,}000 \times 2 = \$2{,}000 \]<div class="box ans"><div class="boxt">✓ Answer</div>Synergies of $4,000 split $2,000 / $2,000. The acquirer gets synergies minus the premium.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 10.3</span> All-stock deal</summary><div class="exbody"><div class="q"><p>Teng Corp (1,000 shares at $50) bids for Darius Bakery (400 shares at $20). Synergies have NPV $4,000. Offer: $25 per share (25% premium). Neither firm has debt or cash.</p><p>Now Teng pays in its own shares (valued at $50).</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{New shares} = \dfrac{10{,}000}{50} = 200 \;(\text{exchange ratio } 0.5) \qquad P = \dfrac{50{,}000 + 8{,}000 + 4{,}000}{1{,}200} = \$51.67 \]
+\[ \Delta W_T = 200 \times 51.67 - 8{,}000 = \$2{,}333 \qquad \Delta W_A = 1{,}000 \times 51.67 - 50{,}000 = \$1{,}667 \]<div class="box ans"><div class="boxt">✓ Answer</div>The target gains more than in the cash deal because it shares in the synergies. That also means it shares the risk if they don't happen.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 10.4</span> EPS bootstrapping</summary><div class="exbody"><div class="q"><p>Teng Corp: NI $2,500, 1,000 shares, P $50 (P/E 20). Darius Bakery: NI $800, 400 shares, P $20 (P/E 10). All-stock deal at market price, no synergies.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{New shares} = \dfrac{8{,}000}{50} = 160 \qquad \text{EPS} = \dfrac{3{,}300}{1{,}160} = \$2.84 \;(\text{up from } \$2.50) \]
+\[ P = \dfrac{58{,}000}{1{,}160} = \$50 \;(\text{unchanged}) \qquad \text{P/E} = 17.6 \]<div class="box ans"><div class="boxt">✓ Answer</div>EPS is accretive but no value is created: the market should lower the P/E.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 10.5</span> Merger arbitrage</summary><div class="exbody"><div class="q"><p>Jonathan Inc traded at $20. An offer of $25 is announced and the stock jumps to $24. What probability of completion does the market imply?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ 24 = p(25) + (1 - p)(20) \;\Rightarrow\; p = \dfrac{24 - 20}{25 - 20} = 80\% \]</div></details></div></details></div></details></div></details><details class="ch" id="l11"><summary><label class="done" title="Mark as done"><input type="checkbox" data-ch="l11"><span></span></label><span class="chn">L11</span><span class="cht">Financial planning &amp; working capital</span></summary><div class="chbody"><details class="sub k" open><summary>Key equations</summary><div class="subbody"><div class="box fbox"><div class="boxt">External funding requirement & sustainable growth</div>
+\[ \text{EFR} = \underbrace{a \times S \times g}_{\text{extra capital needed}} - \underbrace{b \times PM \times (1 + g) \times S}_{\text{retained earnings}} \]
+<p class="small">a = (assets − spontaneous liabilities like AP) ÷ sales · S = current sales · g = sales growth · b = retention ratio · PM = profit margin</p>
+\[ g^{*} = \dfrac{b \times PM}{a - b \times PM} \qquad \text{(textbook: } g^{*} = \dfrac{\text{ROE} \times b}{1 - \text{ROE} \times b}, \;\; g_{\text{internal}} = \dfrac{\text{ROA} \times b}{1 - \text{ROA} \times b}) \]</div><div class="box fbox"><div class="boxt">Cash conversion cycle</div>
+\[ \text{Days AR} = \dfrac{\text{AR}}{\text{Revenue}/365} \qquad \text{Days Inv} = \dfrac{\text{Inventory}}{\text{COGS (or Rev)}/365} \qquad \text{Days AP} = \dfrac{\text{AP}}{\text{COGS (or Rev)}/365} \]
+\[ \text{CCC} = \text{Days AR} + \text{Days Inv} - \text{Days AP} \qquad \text{NWC needed} \approx \text{CCC} \times \text{Sales per day} \]</div><div class="box fbox"><div class="boxt">Cost of trade credit</div>
+\[ \text{"}x/d \text{ net } N\text{": } \text{EAR} = \left(1 + \dfrac{x}{100 - x}\right)^{365/(N - d)} - 1 \]</div></div></details><details class="sub n" open><summary>Notes &amp; concepts</summary><div class="subbody">
+<ul>
+<li>Growth needs assets (PP&amp;E and NWC). Funding comes from <b>spontaneous liabilities</b> (AP), <b>retained earnings</b>, then <b>external</b> debt or equity. Growing faster than g* means EFR &gt; 0.</li>
+<li>Higher payout (lower b) → less internal funding → higher EFR and lower g*.</li>
+<li><b>Classic working capital problem</b>: profitable but cash-negative, because AR and inventory soak up the cash from growth.</li>
+<li><b>Illiquidity</b> = can't pay bills <i>now</i> (a timing problem). <b>Insolvency</b> = owe more than you own (time won't fix it). Illiquidity can still push a firm into bankruptcy.</li>
+<li><b>Manage cash</b>: collect faster (↓ days AR), pay slower (↑ days AP), hold less inventory. A negative CCC means suppliers fund the business.</li>
+<li><b>Why hold cash</b>: transactions, precaution, upcoming investments, speculation. Cost: idle cash earns less than investors require.</li>
+<li><b>Credit policy</b>: compare the PV of cash flows with and without credit (more sales vs. bad debts and waiting). Skipping a supplier's early-payment discount is an expensive loan.</li>
+</ul></div></details><details class="sub e" open><summary>Examples</summary><div class="subbody"><details class="ex"><summary><span class="exn">Example 11.1</span> EFR & sustainable growth: Jonathan Inc</summary><div class="exbody"><div class="q"><p>Sales $1,000; assets $800; AP $100; PM 10%; payout 40%. Sales are expected to grow 20%.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ a = \dfrac{800 - 100}{1{,}000} = 0.7 \qquad b = 0.6 \]
+\[ \text{EFR} = 0.7 \times 1{,}000 \times 0.20 - 0.6 \times 0.10 \times 1.20 \times 1{,}000 = 140 - 72 = \$68 \]
+\[ g^{*} = \dfrac{0.6 \times 0.10}{0.7 - 0.06} = 9.375\% \]<div class="box ans"><div class="boxt">✓ Answer</div>Growing 20% needs $68 of outside funding. It could grow 9.375% with none.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 11.2</span> Cost of skipping a discount</summary><div class="exbody"><div class="q"><p>Teng Corp's supplier offers "1/15 net 40". What does skipping the discount cost?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{EAR} = \left(1 + \dfrac{1}{99}\right)^{365/25} - 1 = 15.80\% \]<div class="box ans"><div class="boxt">✓ Answer</div>Paying on day 40 is like borrowing at 15.8%. Take the discount unless your financing costs more than that.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 11.3</span> Should Darius Supplies offer credit?</summary><div class="exbody"><div class="q"><p>Cash only: 100 units at $40, cost $25, all now. Net 30: 150 units sell, cost paid now, 5% bad debts, cash in 30 days. r = 1% per month.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{No credit: } 100 \times (40 - 25) = \$1{,}500 \]
+\[ \text{Credit: } \dfrac{150 \times 40 \times 0.95}{1.01} - 150 \times 25 = 5{,}643.56 - 3{,}750 = \$1{,}893.56 \]
+\[ \text{Break-even collection rate: } \dfrac{p \times 6{,}000}{1.01} = 5{,}250 \;\Rightarrow\; p = 88.4\% \]<div class="box ans"><div class="boxt">✓ Answer</div>Offer credit, as long as at least about 88% of credit sales are collected.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 11.4</span> Cash conversion cycle</summary><div class="exbody"><div class="q"><p>Teng Corp: days AR 30, days inventory 45, days AP 25. Sales are $2,000 per day.</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ \text{CCC} = 30 + 45 - 25 = 50 \text{ days} \qquad \text{NWC} \approx 50 \times 2{,}000 = \$100{,}000 \]<div class="box ans"><div class="boxt">✓ Answer</div>Cutting days AR to 20 would free up about $20,000 of cash.</div></div></details></div></details><details class="ex"><summary><span class="exn">Example 11.5</span> Growth eats cash</summary><div class="exbody"><div class="q"><p>Jonathan Inc's revenue grows by $200,000. AR rises $20,000, inventory rises $30,000 and AP rises $5,000. How much of the extra revenue arrives as cash (before expenses)?</p></div><details class="sol"><summary>Show solution</summary><div class="solbody">
+\[ 200{,}000 - 20{,}000 - 30{,}000 + 5{,}000 = \$155{,}000 \]</div></details></div></details></div></details></div></details>
+
+  <footer>© 2026 Darius Jonathan Teng · All examples use made-up companies and numbers.</footer>
+</main>
+<script>
+const KEY='rsm333-exam-jam';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const boxes=[...document.querySelectorAll('.done input')];
+function update(){let n=0;boxes.forEach(b=>{b.closest('.ch').classList.toggle('isdone',b.checked);if(b.checked)n++});
+document.getElementById('progtxt').textContent=n+' / '+boxes.length+' topics done';
+document.getElementById('progbar').style.width=(100*n/boxes.length)+'%';}
+boxes.forEach(b=>{b.checked=!!saved[b.dataset.ch];
+b.closest('label').addEventListener('click',e=>e.stopPropagation());
+b.addEventListener('change',()=>{saved[b.dataset.ch]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}update();});});
+update();
+function setAll(sel,open){document.querySelectorAll(sel).forEach(d=>d.open=open)}
+document.getElementById('openall').onclick=()=>{setAll('.ch',true);setAll('.sub',true);setAll('.ex',true)};
+document.getElementById('closeall').onclick=()=>{setAll('details',false)};
+document.getElementById('showsol').onclick=()=>{setAll('.ch',true);setAll('.sub',true);setAll('.ex',true);setAll('.sol',true)};
+</script>
+</body>
+</html>
